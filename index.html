@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="de" data-os="mac">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tastenatlas – Die besten Tastenkürzel für Mac &amp; Windows</title>
+  <meta name="description" content="Der lokale Spickzettel für die nützlichsten Tastenkürzel auf macOS und Windows: durchsuchbar, filterbar, mit Merkzettel und Trockenübung.">
+  <meta name="theme-color" content="#F2EDE3">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <script src="assets/js/shortcuts.js" defer></script>
+  <script src="assets/js/app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#shortcuts">Direkt zum Spickzettel</a>
+
+  <header class="site-header" id="top">
+    <div class="container header__inner">
+      <a class="brand" href="#top" aria-label="Tastenatlas – zur Startsektion">
+        <span class="brand__mark" aria-hidden="true">⌘</span>
+        <span class="brand__text">
+          <span class="brand__name">Tastenatlas</span>
+          <span class="brand__sub">Mac × Windows</span>
+        </span>
+      </a>
+
+      <nav class="header__nav" aria-label="Hauptnavigation">
+        <a href="#shortcuts">Spickzettel</a>
+        <a href="#vergleich">Vergleich</a>
+        <a href="#training">Training</a>
+      </nav>
+
+      <div class="header__controls">
+        <div class="os-switch" role="group" aria-label="Betriebssystem wählen">
+          <button type="button" class="os-option" data-os="mac" aria-pressed="true" title="macOS (Taste 1)">
+            <span class="os-option__icon os-option__icon--mac" aria-hidden="true">⌘</span>
+            <span>Mac</span>
+          </button>
+          <button type="button" class="os-option" data-os="win" aria-pressed="false" title="Windows (Taste 2)">
+            <span class="os-option__icon" aria-hidden="true">
+              <svg viewBox="0 0 16 16" width="13" height="13" fill="currentColor"><path d="M1 2.7 7.2 1.8v5.9H1V2.7Zm6.9-1L15 .5v7.2H7.9V1.7ZM1 8.4h6.2v5.9L1 13.3V8.4Zm6.9 0H15v7.1l-7.1-1V8.4Z"/></svg>
+            </span>
+            <span class="os-label-full">Windows</span>
+            <span class="os-label-short">Win</span>
+          </button>
+        </div>
+
+        <button type="button" class="saved-btn" id="savedBtn" title="Merkzettel anzeigen">
+          <svg class="icon icon--star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.8 6.4.9-4.6 4.5 1.1 6.4L12 17.4l-5.7 3 1.1-6.4L2.8 9.5l6.4-.9L12 2.8Z"/></svg>
+          <span class="saved-btn__label">Merkzettel</span>
+          <span class="saved-btn__count" id="savedCount">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ───────────────────────── HERO ───────────────────────── -->
+    <section class="hero" aria-labelledby="heroTitle">
+      <div class="container hero__inner">
+        <div class="hero__copy">
+          <p class="hero__badge">
+            <span class="hero__badge-dot" aria-hidden="true"></span>
+            Der Spickzettel für Mac &amp; Windows
+          </p>
+
+          <h1 class="hero__title" id="heroTitle">
+            Weniger klicken.<br>
+            <span class="hl">Mehr können.</span>
+            <svg class="hero__spark" viewBox="0 0 48 48" aria-hidden="true">
+              <path d="M24 2c1.6 12.8 7.2 18.4 20 20-12.8 1.6-18.4 7.2-20 20-1.6-12.8-7.2-18.4-20-20C16.8 20.4 22.4 14.8 24 2Z"/>
+            </svg>
+          </h1>
+
+          <p class="hero__lead">
+            Die <strong><span class="js-total">44</span> Tastenkürzel</strong>, die du wirklich täglich brauchst – für macOS und Windows. Schön sortiert, sofort auffindbar, null Ballast.
+          </p>
+
+          <div class="hero-search-wrap">
+            <form class="hero-search" id="heroSearchForm" role="search" novalidate>
+              <label class="sr-only" for="heroSearch">Shortcuts durchsuchen</label>
+              <svg class="hero-search__icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>
+              <input id="heroSearch" type="search" name="q" placeholder="Was willst du tun? z. B. Screenshot" autocomplete="off" spellcheck="false" aria-controls="shortcutGroups" aria-describedby="heroSearchHint">
+              <button type="button" class="search-clear" id="heroSearchClear" aria-label="Suche leeren" hidden>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+              </button>
+              <kbd class="search-slash" aria-hidden="true">/</kbd>
+            </form>
+            <p class="sr-only" id="heroSearchHint">Ergebnisse erscheinen sofort. Mit der Eingabetaste springst du zur Trefferliste.</p>
+
+            <div class="search-peek" id="searchPeek" hidden>
+              <div class="peek__head">
+                <span id="peekCount">Treffer</span>
+                <span class="peek__hint">Enter zeigt alle</span>
+              </div>
+              <div class="peek__list" id="peekList"></div>
+              <button type="button" class="peek__all" id="peekAll">Alle Treffer anzeigen <span aria-hidden="true">↓</span></button>
+            </div>
+          </div>
+
+          <div class="hero__quick" aria-label="Beliebte Suchen">
+            <span class="hero__quick-label">Beliebt</span>
+            <button type="button" class="quick-chip" data-quick="Screenshot">Screenshot</button>
+            <button type="button" class="quick-chip" data-quick="Tab">Tabs</button>
+            <button type="button" class="quick-chip" data-quick="Emoji">Emoji</button>
+            <button type="button" class="quick-chip" data-quick="Ordner">Ordner</button>
+          </div>
+        </div>
+
+        <div class="hero__stage" id="spotStage" aria-label="Shortcut-Highlight">
+          <div class="stage__backdrop" aria-hidden="true"></div>
+          <div class="stage__ghost" aria-hidden="true"></div>
+
+          <div class="float-key float-key--tab" aria-hidden="true">Tab</div>
+          <div class="float-key float-key--esc" aria-hidden="true">Esc</div>
+          <div class="float-key float-key--enter" aria-hidden="true">↵</div>
+          <div class="float-key float-key--shift" aria-hidden="true">⇧</div>
+
+          <aside class="spotlight" id="spotlight" aria-label="Shortcut des Moments"></aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ───────────────────────── LAUFBAND ───────────────────────── -->
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker__track" id="tickerTrack"></div>
+    </div>
+
+    <!-- ───────────────────────── SPICKZETTEL ───────────────────────── -->
+    <section class="section shortcuts" id="shortcuts" aria-labelledby="shortcutsTitle">
+      <div class="container">
+        <noscript><p class="noscript">Bitte aktiviere JavaScript, damit der interaktive Spickzettel angezeigt wird.</p></noscript>
+        <div class="section-head">
+          <div class="section-head__title">
+            <p class="eyebrow"><span class="eyebrow__num">01</span> Spickzettel</p>
+            <h2 class="section-title" id="shortcutsTitle">Alles, was du täglich brauchst.</h2>
+          </div>
+          <p class="section-head__lead">
+            Von <strong>Kopieren</strong> bis <strong>Task-Manager</strong>: <span class="js-total">44</span> Handgriffe in sieben Bereichen. Suche nach dem, was du tun willst – oder stöbere einfach drauflos.
+          </p>
+        </div>
+
+        <div class="toolbar">
+          <div class="toolbar__row">
+            <div class="toolbar__search">
+              <label class="sr-only" for="listSearch">Spickzettel durchsuchen</label>
+              <svg class="toolbar__search-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>
+              <input id="listSearch" type="search" placeholder="Shortcut suchen …" autocomplete="off" spellcheck="false" aria-controls="shortcutGroups">
+              <button type="button" class="search-clear" id="listSearchClear" aria-label="Suche leeren" hidden>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+              </button>
+            </div>
+            <div class="toolbar__actions">
+              <button type="button" class="tool-btn" id="favFilterBtn" aria-pressed="false" title="Nur gemerkte Shortcuts anzeigen">
+                <svg class="icon icon--star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.8 6.4.9-4.6 4.5 1.1 6.4L12 17.4l-5.7 3 1.1-6.4L2.8 9.5l6.4-.9L12 2.8Z"/></svg>
+                <span class="tool-btn__label">Nur Gemerkte</span>
+                <span class="tool-btn__count" id="favFilterCount">0</span>
+              </button>
+              <button type="button" class="tool-btn tool-btn--print" id="printBtn" title="Spickzettel drucken">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9V4h10v5M7 18H5a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="7" y="14" width="10" height="7" rx="1"/></svg>
+                <span class="tool-btn__label">Drucken</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="chips" id="filterChips" role="group" aria-label="Nach Bereich filtern"></div>
+
+          <div class="results-bar">
+            <p id="resultsCount" role="status" aria-live="polite">Alle Shortcuts werden geladen …</p>
+            <p class="results-bar__hint" aria-hidden="true"><kbd>/</kbd> Suchen <span>·</span> <kbd>1</kbd> Mac <span>·</span> <kbd>2</kbd> Windows</p>
+          </div>
+        </div>
+
+        <div class="shortcut-groups" id="shortcutGroups"></div>
+
+        <div class="empty" id="emptyState" hidden>
+          <div class="empty__icon" id="emptyIcon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>
+          </div>
+          <h3 id="emptyTitle">Nichts gefunden.</h3>
+          <p id="emptyText">Versuch es mit einem anderen Stichwort.</p>
+          <button type="button" class="btn btn--ink" id="emptyReset">Filter zurücksetzen</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ───────────────────────── VERGLEICH ───────────────────────── -->
+    <section class="compare" id="vergleich" aria-labelledby="compareTitle">
+      <div class="container compare__inner">
+        <div class="compare__head">
+          <div>
+            <p class="eyebrow eyebrow--light"><span class="eyebrow__num">02</span> Übersetzen</p>
+            <h2 class="section-title compare__title" id="compareTitle">Die gleiche Absicht.<br> <span class="compare__accent">Andere Tasten.</span></h2>
+            <p class="compare__lead">
+              Wer Mac und Windows parallel nutzt, muss nichts neu lernen – nur übersetzen. Hier stehen sich die sechs wichtigsten Griffe direkt gegenüber.
+            </p>
+          </div>
+
+          <aside class="rule-card" aria-label="Merkregel">
+            <p class="rule-card__kicker">Merkregel</p>
+            <p class="rule-card__text">
+              Aus <strong><span class="sym">⌘</span></strong> wird auf Windows fast immer <strong>Strg</strong>. Nur beim Springen durch Wörter übernimmt <strong>Strg</strong> die Rolle von <strong><span class="sym">⌥</span></strong>.
+            </p>
+            <p class="rule-card__foot"><span class="sym">⌘</span> C → Strg C <span aria-hidden="true">·</span> <span class="sym">⌥</span> ← → Strg ←</p>
+          </aside>
+        </div>
+
+        <div class="compare__grid" id="compareGrid"></div>
+
+        <div class="compare__legend">
+          <p><strong>Mac:</strong> <span class="sym">⌘</span> Cmd <span>·</span> <span class="sym">⌥</span> Option <span>·</span> <span class="sym">⇧</span> Shift <span>·</span> <span class="sym">⌃</span> Ctrl <span>·</span> <span class="sym">⌫</span> löschen</p>
+          <p><strong>Windows:</strong> Strg = Ctrl <span>·</span> Shift = Umschalt <span>·</span> Win = Windows-Taste <span>·</span> Entf = Delete</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ───────────────────────── TRAINING ───────────────────────── -->
+    <section class="section practice" id="training" aria-labelledby="practiceTitle">
+      <div class="container practice__inner">
+        <div class="practice__copy">
+          <p class="eyebrow"><span class="eyebrow__num">03</span> Trockenübung</p>
+          <h2 class="section-title" id="practiceTitle">Sitzt der Griff schon?</h2>
+          <p class="practice__lead">
+            Sechs Fragen, keine Noten. Finde heraus, ob die wichtigsten Shortcuts schon in den Fingern sind – falsche Antworten kosten nichts.
+          </p>
+
+          <ul class="practice__points">
+            <li>
+              <span class="point__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span>
+              Fragen passen sich deinem System an
+            </li>
+            <li>
+              <span class="point__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span>
+              Auflösung direkt nach jeder Antwort
+            </li>
+            <li>
+              <span class="point__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span>
+              Am Ende gibt es eine kleine Auswertung
+            </li>
+          </ul>
+
+          <div class="practice__note">
+            <span class="practice__note-icon" aria-hidden="true">i</span>
+            <p>Du übst gerade für <strong class="js-os-label">macOS</strong>. Wechsle oben das System, um die andere Seite zu trainieren – die Runde startet dann neu.</p>
+          </div>
+        </div>
+
+        <div class="quiz-card" id="quizCard"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ───────────────────────── FOOTER ───────────────────────── -->
+  <footer class="site-footer">
+    <div class="container footer__inner">
+      <div class="footer__brand">
+        <a class="brand brand--footer" href="#top" aria-label="Tastenatlas – nach oben">
+          <span class="brand__mark" aria-hidden="true">⌘</span>
+          <span class="brand__text">
+            <span class="brand__name">Tastenatlas</span>
+            <span class="brand__sub">Mac × Windows</span>
+          </span>
+        </a>
+        <p>Ein kleiner, lokal gebauter Spickzettel für Mac &amp; Windows. Keine Tracker, keine Cookies, keine Cloud – dein Merkzettel bleibt in diesem Browser.</p>
+      </div>
+
+      <nav class="footer__col" aria-label="Fußzeilen-Navigation">
+        <h3>Entdecken</h3>
+        <a href="#shortcuts">Spickzettel</a>
+        <a href="#vergleich">Vergleich</a>
+        <a href="#training">Trockenübung</a>
+        <button type="button" class="footer__link-btn" id="footerPrint">Drucken</button>
+      </nav>
+
+      <div class="footer__col">
+        <h3>Tasten für diese Seite</h3>
+        <ul class="footer__keys">
+          <li><kbd>/</kbd><span>Suche fokussieren</span></li>
+          <li><kbd>1</kbd><span>Mac anzeigen</span></li>
+          <li><kbd>2</kbd><span>Windows anzeigen</span></li>
+          <li><kbd>Esc</kbd><span>Suche leeren</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer__giant" aria-hidden="true">TASTENATLAS</div>
+
+    <div class="container footer__bottom">
+      <p>Tastenatlas <span aria-hidden="true">·</span> Läuft komplett in deinem Browser.</p>
+      <a href="#top">Nach oben <span aria-hidden="true">↑</span></a>
+    </div>
+  </footer>
+
+  <div class="sr-only" id="liveRegion" role="status" aria-live="polite"></div>
+</body>
+</html>
