@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Tastenatlas – Die besten Tastenkürzel für Mac, Windows, Linux Mint &amp; KDE Plasma</title>
-  <meta name="description" content="Der lokale Spickzettel für die nützlichsten Tastenkürzel auf macOS, Windows, Linux Mint und KDE Plasma: durchsuchbar, filterbar, mit Merkzettel und Trockenübung.">
+  <meta name="description" content="Der lokale Spickzettel für die nützlichsten Tastenkürzel auf macOS, Windows, Linux Mint und KDE Plasma: durchsuchbar, filterbar, mit Merkzettel und Vergleich.">
   <meta name="theme-color" content="#F2EDE3">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/css/styles.css">
@@ -27,7 +27,6 @@
       <nav class="header__nav" aria-label="Hauptnavigation">
         <a href="#shortcuts">Spickzettel</a>
         <a href="#vergleich">Vergleich</a>
-        <a href="#training">Training</a>
       </nav>
 
       <div class="header__controls">
@@ -221,46 +220,12 @@
         <div class="compare__legend">
           <p><strong>Mac:</strong> <span class="sym">⌘</span> Cmd <span>·</span> <span class="sym">⌥</span> Option <span>·</span> <span class="sym">⇧</span> Shift <span>·</span> <span class="sym">⌃</span> Ctrl <span>·</span> <span class="sym">⌫</span> löschen</p>
           <p><strong>Windows:</strong> Strg = Ctrl <span>·</span> Shift = Umschalt <span>·</span> <svg class="legend__win" viewBox="0 0 16 16" role="img" aria-label="Windows-Logo"><path fill="currentColor" d="M1 2.7 7.2 1.8v5.9H1V2.7Zm6.9-1L15 .5v7.2H7.9V1.7ZM1 8.4h6.2v5.9L1 13.3V8.4Zm6.9 0H15v7.1l-7.1-1V8.4Z"/></svg> = Windows-Taste <span>·</span> Entf = Delete</p>
-          <p><strong>Linux Mint:</strong> Strg = Ctrl <span>·</span> Umschalt = Shift <span>·</span> Super = Windows-Taste <span>·</span> Eingabe = Enter <span>·</span> Druck = Print</p>
-          <p><strong>KDE Plasma:</strong> Strg = Ctrl <span>·</span> Umschalt = Shift <span>·</span> Meta = Super-Taste <span>·</span> Eingabe = Enter <span>·</span> Druck = Print <span>·</span> Bild ↓ = Page Down</p>
+          <p><strong>Linux Mint:</strong> Windows-Tastatur: Strg = Ctrl <span>·</span> Shift = Umschalt <span>·</span> <svg class="legend__win" viewBox="0 0 16 16" role="img" aria-label="Windows-Logo"><path fill="currentColor" d="M1 2.7 7.2 1.8v5.9H1V2.7Zm6.9-1L15 .5v7.2H7.9V1.7ZM1 8.4h6.2v5.9L1 13.3V8.4Zm6.9 0H15v7.1l-7.1-1V8.4Z"/></svg> = Super-Taste <span>·</span> Enter = Eingabe <span>·</span> Druck = Print</p>
+          <p><strong>KDE Plasma:</strong> Windows-Tastatur: Strg = Ctrl <span>·</span> Shift = Umschalt <span>·</span> <svg class="legend__win" viewBox="0 0 16 16" role="img" aria-label="Windows-Logo"><path fill="currentColor" d="M1 2.7 7.2 1.8v5.9H1V2.7Zm6.9-1L15 .5v7.2H7.9V1.7ZM1 8.4h6.2v5.9L1 13.3V8.4Zm6.9 0H15v7.1l-7.1-1V8.4Z"/></svg> = Meta-Taste <span>·</span> Enter = Eingabe <span>·</span> Druck = Print <span>·</span> Bild ↓ = Page Down</p>
         </div>
       </div>
     </section>
 
-    <!-- ───────────────────────── TRAINING ───────────────────────── -->
-    <section class="section practice" id="training" aria-labelledby="practiceTitle">
-      <div class="container practice__inner">
-        <div class="practice__copy">
-          <p class="eyebrow"><span class="eyebrow__num">03</span> Trockenübung</p>
-          <h2 class="section-title" id="practiceTitle">Sitzt der Griff schon?</h2>
-          <p class="practice__lead">
-            Sechs Fragen, keine Noten. Finde heraus, ob die wichtigsten Shortcuts schon in den Fingern sind – falsche Antworten kosten nichts.
-          </p>
-
-          <ul class="practice__points">
-            <li>
-              <span class="point__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span>
-              Fragen passen sich deinem System an
-            </li>
-            <li>
-              <span class="point__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span>
-              Auflösung direkt nach jeder Antwort
-            </li>
-            <li>
-              <span class="point__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span>
-              Am Ende gibt es eine kleine Auswertung
-            </li>
-          </ul>
-
-          <div class="practice__note">
-            <span class="practice__note-icon" aria-hidden="true">i</span>
-            <p>Du übst gerade für <strong class="js-os-label">macOS</strong>. Wechsle oben das System, um für ein anderes zu trainieren – die Runde startet dann neu.</p>
-          </div>
-        </div>
-
-        <div class="quiz-card" id="quizCard"></div>
-      </div>
-    </section>
   </main>
 
   <!-- ───────────────────────── FOOTER ───────────────────────── -->
@@ -281,7 +246,6 @@
         <h3>Entdecken</h3>
         <a href="#shortcuts">Spickzettel</a>
         <a href="#vergleich">Vergleich</a>
-        <a href="#training">Trockenübung</a>
         <button type="button" class="footer__link-btn" id="footerPrint">Drucken</button>
       </nav>
 

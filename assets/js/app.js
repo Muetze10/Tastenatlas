@@ -5,7 +5,7 @@
   const DATA = window.TASTENATLAS;
   if (!DATA) return;
 
-  const { categories, shortcuts, featured, ticker, compare, quiz } = DATA;
+  const { categories, shortcuts, featured, ticker, compare } = DATA;
   const shortcutById = new Map(shortcuts.map((s) => [s.id, s]));
   const categoryById = new Map(categories.map((c, i) => [c.id, Object.assign({ index: i }, c)]));
   const TOTAL = shortcuts.length;
@@ -13,12 +13,10 @@
   const STORE_OS = "tastenatlas.os.v1";
   const STORE_FAV = "tastenatlas.favorites.v1";
 
-  const OS_DATIVE = { mac: "auf dem Mac", win: "unter Windows", mint: "unter Linux Mint", kde: "unter KDE Plasma" };
   const OS_LABEL = { mac: "macOS", win: "Windows", mint: "Linux Mint", kde: "KDE Plasma" };
   const KEY_TO_OS = { "1": "mac", "2": "win", "3": "mint", "4": "kde" };
 
   const STAR_PATH = "M12 2.8l2.8 5.8 6.4.9-4.6 4.5 1.1 6.4L12 17.4l-5.7 3 1.1-6.4L2.8 9.5l6.4-.9L12 2.8Z";
-  const MAX_QUIZ = 6;
 
   /* Windows-Logo (vier Scheiben) als Inline-Glyphe für Tastenkappen, Brand & Legende */
   const WIN_GLYPH_PATH = "M1 2.7 7.2 1.8v5.9H1V2.7Zm6.9-1L15 .5v7.2H7.9V1.7ZM1 8.4h6.2v5.9L1 13.3V8.4Zm6.9 0H15v7.1l-7.1-1V8.4Z";
@@ -48,8 +46,8 @@
     "←": "Pfeil links", "→": "Pfeil rechts",
     "↑/↓": "Pfeil hoch oder runter", "←/→": "Pfeil links oder rechts",
     "Pos1 / Ende": "Position eins oder Ende",
-    "Strg": "Steuerung", "Win": "Windows-Taste", "Umschalt": "Umschalt", "Super": "Super", "Eingabe": "Eingabe", "Druck": "Druck",
-    "Meta": "Meta-Taste", "Bild ↑": "Bild aufwärts", "Bild ↓": "Bild abwärts"
+    "Strg": "Steuerung", "Win": "Windows-Taste", "Druck": "Druck",
+    "Bild ↑": "Bild aufwärts", "Bild ↓": "Bild abwärts"
   };
 
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -113,8 +111,6 @@
     return steps.map((step) => step.map((token) => SPEECH[token] || token).join(" plus ")).join(", dann ");
   }
 
-  function keysSignature(steps) { return steps ? JSON.stringify(steps) : null; }
-
   function keysHTML(steps, variant) {
     if (!steps) {
       return '<span class="keys keys--manual keys--' + variant + '" role="img" aria-label="Kein Standard-Kürzel"><span class="key key--manual">Kein Standard-Kürzel</span></span>';
@@ -138,16 +134,10 @@
     return html + "</span>";
   }
 
-  function shuffle(list) {
-    const copy = list.slice();
-    for (let i = copy.length - 1; i > 0; i -= 1) {
-      const j = Math.floor(Math.random() * (i + 1));
-      [copy[i], copy[j]] = [copy[j], copy[i]];
-    }
-    return copy;
-  }
-
-  /* Suchindex: Titel, Beschreibungen aller Systeme, Bereich, Keywords, Tastennamen */
+  /* Suchindex: Titel, Beschreibungen aller Systeme, Bereich, Keywords, Tastennamen.
+     Linux-Tastaturen nutzen dieselben Tasten wie Windows: Super/Meta = Windows-Taste,
+     Umschalt = Shift, Eingabe = Enter. Diese Begriffe sollen weiterhin treffen. */
+  const KEY_ALIASES = { Win: "super meta", Shift: "umschalt", Enter: "eingabe" };
   const haystack = new Map();
   shortcuts.forEach((item) => {
     const cat = categoryById.get(item.cat);
@@ -155,11 +145,16 @@
     const winKeys = item.keys.win || [];
     const mintKeys = item.keys.mint || [];
     const kdeKeys = item.keys.kde || [];
+    const keyAliases = [];
+    macKeys.concat(winKeys, mintKeys, kdeKeys).forEach((step) => {
+      step.forEach((token) => { if (KEY_ALIASES[token]) keyAliases.push(KEY_ALIASES[token]); });
+    });
     const parts = [
       item.title, getDesc(item, "mac"), getDesc(item, "win"), getDesc(item, "mint"), getDesc(item, "kde"),
       cat.name, (item.keywords || []).join(" "),
       keysLabel(item.keys.mac), keysLabel(item.keys.win), keysLabel(item.keys.mint), keysLabel(item.keys.kde),
       macKeys.flat().join(" "), winKeys.flat().join(" "), mintKeys.flat().join(" "), kdeKeys.flat().join(" "),
+      keyAliases.join(" "),
       "mac", "macos", "windows", "win", "linux", "linux mint", "mint", "cinnamon",
       "kde", "kde plasma", "plasma"
     ];
@@ -207,7 +202,6 @@
   const spotlight = $("#spotlight");
   const tickerTrack = $("#tickerTrack");
   const compareGrid = $("#compareGrid");
-  const quizCard = $("#quizCard");
   const liveRegion = $("#liveRegion");
   const osButtons = $$(".os-option");
   const shortcutsSection = $("#shortcuts");
@@ -603,194 +597,6 @@
     }).join("");
   }
 
-  /* ── Trockenübung ──────────────────────────────────────────── */
-  const quizState = { questions: [], index: 0, score: 0, results: [], answered: null, complete: false };
-
-  function buildQuestion(entry) {
-    const item = shortcutById.get(entry.id);
-    const correctSteps = item.keys[state.os];
-    const correctSig = keysSignature(correctSteps);
-    const seen = new Set([correctSig]);
-    const distractors = [];
-    shuffle(shortcuts).some((candidate) => {
-      if (candidate.id === item.id) return false;
-      const sig = keysSignature(candidate.keys[state.os]);
-      if (!sig || seen.has(sig)) return false;
-      seen.add(sig);
-      distractors.push({ sig, steps: candidate.keys[state.os], correct: false });
-      return distractors.length === 3;
-    });
-    const options = shuffle([{ sig: correctSig, steps: correctSteps, correct: true }].concat(distractors));
-    return { id: entry.id, prompt: entry.prompt, item, options };
-  }
-
-  function startQuiz() {
-    const pool = quiz.filter((entry) => {
-      const item = shortcutById.get(entry.id);
-      return Boolean(item && item.keys[state.os]);
-    });
-    quizState.questions = shuffle(pool).slice(0, Math.min(MAX_QUIZ, pool.length)).map(buildQuestion);
-    quizState.index = 0;
-    quizState.score = 0;
-    quizState.results = [];
-    quizState.answered = null;
-    quizState.complete = false;
-  }
-
-  function segmentHTML() {
-    return quizState.questions.map((q, index) => {
-      let cls = "quiz__seg";
-      if (index < quizState.results.length) cls += quizState.results[index] ? " is-correct" : " is-wrong";
-      else if (index === quizState.index && !quizState.complete) cls += " is-current";
-      return '<span class="' + cls + '"></span>';
-    }).join("");
-  }
-
-  function quizTopHTML(counter, scoreText, roundDone) {
-    return (
-      '<div class="quiz__top">' +
-        '<span class="quiz__counter">' + counter + "</span>" +
-        '<div class="quiz__segs" role="progressbar" aria-label="Fortschritt der Runde" aria-valuemin="0" aria-valuemax="' + quizState.questions.length + '" aria-valuenow="' + (roundDone ? quizState.questions.length : quizState.results.length) + '">' + segmentHTML() + "</div>" +
-        '<span class="quiz__score">' + scoreText + "</span>" +
-      "</div>"
-    );
-  }
-
-  function feedbackHTML(question) {
-    const answered = quizState.answered;
-    const item = question.item;
-    if (!answered) {
-      return (
-        '<div class="quiz__feedback">' +
-          '<div class="quiz__feedback-main"><span class="quiz__feedback-icon" aria-hidden="true">?</span>' +
-            '<div><p class="quiz__feedback-title">Deine Antwort zählt.</p><p class="quiz__feedback-text">Wähle eine der vier Kombinationen – du kannst nichts kaputt machen.</p></div>' +
-          "</div>" +
-        "</div>"
-      );
-    }
-    const last = quizState.index === quizState.questions.length - 1;
-    const nextLabel = last ? "Ergebnis ansehen" : "Nächste Frage";
-    const icon = answered.correct ? "✓" : "×";
-    const title = answered.correct ? "Richtig!" : "Nicht ganz.";
-    const text = answered.correct
-      ? escapeHtml(getDesc(item, state.os))
-      : "Richtig wäre " + escapeHtml(item.title) + ": " + escapeHtml(getDesc(item, state.os));
-    return (
-      '<div class="quiz__feedback ' + (answered.correct ? "is-correct" : "is-wrong") + '">' +
-        '<div class="quiz__feedback-main"><span class="quiz__feedback-icon" aria-hidden="true">' + icon + "</span>" +
-          '<div><p class="quiz__feedback-title">' + title + '</p><p class="quiz__feedback-text">' + text + "</p></div>" +
-        "</div>" +
-        '<button type="button" class="btn btn--ink quiz__next" data-quiz-next>' + nextLabel + "</button>" +
-      "</div>"
-    );
-  }
-
-  function renderQuizQuestion() {
-    const question = quizState.questions[quizState.index];
-    const answered = quizState.answered;
-    const letters = ["A", "B", "C", "D"];
-    const optionsHTML = question.options.map((option, index) => {
-      let cls = "quiz-option";
-      if (answered) {
-        if (option.correct) cls += " is-correct";
-        else if (answered.selected === index) cls += " is-wrong";
-        else cls += " is-dim";
-      }
-      return (
-        '<button type="button" class="' + cls + '" data-option="' + index + '"' + (answered ? " disabled" : "") + ">" +
-          '<span class="quiz-option__letter" aria-hidden="true">' + letters[index] + "</span>" +
-          keysHTML(option.steps, "option") +
-        "</button>"
-      );
-    }).join("");
-
-    quizCard.innerHTML =
-      quizTopHTML("<b>Frage " + (quizState.index + 1) + "</b> von " + quizState.questions.length, quizState.score + " richtig", false) +
-      '<div class="quiz__body">' +
-        '<h3 class="quiz__question">' + escapeHtml(question.prompt) + "</h3>" +
-        '<p class="quiz__sub">Welche Tasten drückst du ' + OS_DATIVE[state.os] + "? Wähle eine Antwort.</p>" +
-        '<div class="quiz__options" role="group" aria-label="Antwortmöglichkeiten">' + optionsHTML + "</div>" +
-        feedbackHTML(question) +
-      "</div>";
-  }
-
-  function resultCopy(score, total) {
-    if (score === total) {
-      return { title: "Perfekt – alle sitzen!", text: "Sechs von sechs: Du brauchst keinen Spickzettel mehr – höchstens als Bestätigung." };
-    }
-    if (score >= total - 2) {
-      return { title: "Stark! Fast alles sitzt.", text: "Ein, zwei Griffe sind noch wackelig. Schau sie dir kurz im Spickzettel an und starte eine neue Runde." };
-    }
-    if (score >= 2) {
-      return { title: "Gute Basis!", text: "Die Hälfte sitzt schon. Mit dem Spickzettel neben dir wird der Rest schnell automatisch." };
-    }
-    return { title: "Noch Luft nach oben.", text: "Kein Stress – die Basics sind schnell gelernt. Schau dir die ersten Karten an und probier es gleich noch einmal." };
-  }
-
-  function renderQuizResult() {
-    const score = quizState.score;
-    const total = quizState.questions.length;
-    const copy = resultCopy(score, total);
-    quizCard.innerHTML =
-      quizTopHTML("<b>Runde beendet</b>", score + " / " + total + " richtig", true) +
-      '<div class="quiz__body">' +
-        '<div class="quiz-result">' +
-          '<div class="quiz-result__score" aria-hidden="true"><span>' + score + "/" + total + "<small>richtig</small></span></div>" +
-          '<h3 class="quiz-result__title">' + copy.title + "</h3>" +
-          '<p class="quiz-result__text">' + copy.text + "</p>" +
-          '<div class="quiz-result__actions">' +
-            '<button type="button" class="btn btn--ink" data-quiz-restart>Nochmal üben</button>' +
-            '<a class="btn btn--card" href="#shortcuts">Zum Spickzettel</a>' +
-          "</div>" +
-        "</div>" +
-      "</div>";
-  }
-
-  function renderQuiz() {
-    if (quizState.complete) renderQuizResult();
-    else renderQuizQuestion();
-  }
-
-  function resetQuiz() {
-    startQuiz();
-    renderQuiz();
-  }
-
-  function focusQuiz(selector) {
-    window.requestAnimationFrame(() => {
-      const el = quizCard.querySelector(selector);
-      if (el) el.focus({ preventScroll: true });
-    });
-  }
-
-  function answerQuiz(optionIndex) {
-    if (quizState.answered) return;
-    const question = quizState.questions[quizState.index];
-    const option = question.options[optionIndex];
-    if (!option) return;
-    quizState.answered = { selected: optionIndex, correct: option.correct };
-    quizState.results.push(option.correct);
-    if (option.correct) quizState.score += 1;
-    renderQuiz();
-    focusQuiz("[data-quiz-next]");
-    announce(option.correct ? "Richtig." : "Nicht ganz. Richtig wäre " + question.item.title + ".");
-  }
-
-  function nextQuiz() {
-    if (!quizState.answered) return;
-    if (quizState.index >= quizState.questions.length - 1) {
-      quizState.complete = true;
-      renderQuiz();
-      announce("Runde beendet. " + quizState.score + " von " + quizState.questions.length + " richtig.");
-      focusQuiz("[data-quiz-restart]");
-    } else {
-      quizState.index += 1;
-      quizState.answered = null;
-      renderQuiz();
-      focusQuiz(".quiz-option");
-    }
-  }
-
   /* ── Betriebssystem wechseln ───────────────────────────────── */
   function applyOS(os, options) {
     const opts = options || {};
@@ -813,7 +619,6 @@
     renderSpotlight();
     if (!searchPeek.hidden) openPeek();
     startSpotTimer();
-    resetQuiz();
 
     if (opts.announce && changed) announce("Ansicht auf " + OS_LABEL[os] + " umgestellt.");
   }
@@ -948,18 +753,6 @@
   } else if (typeof reduceMotion.addListener === "function") {
     reduceMotion.addListener(() => startSpotTimer());
   }
-
-  /* Quiz */
-  quizCard.addEventListener("click", (event) => {
-    const option = event.target.closest(".quiz-option");
-    if (option && !option.disabled) { answerQuiz(Number(option.dataset.option)); return; }
-    if (event.target.closest("[data-quiz-next]")) { nextQuiz(); return; }
-    if (event.target.closest("[data-quiz-restart]")) {
-      startQuiz();
-      renderQuiz();
-      focusQuiz(".quiz-option");
-    }
-  });
 
   /* Seitenshortcuts: /, 1, 2, 3, 4, Esc */
   function isTypingTarget(el) {

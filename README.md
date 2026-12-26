@@ -1,6 +1,6 @@
 # Tastenatlas – Mac × Windows × Linux Mint × KDE Plasma
 
-Ein kleiner, komplett lokaler Spickzettel für die nützlichsten Tastenkürzel auf macOS, Windows, Linux Mint (Cinnamon) und KDE Plasma. Kein Build, kein Server, kein Internet: einfach `index.html` im Browser öffnen.
+Ein kleiner, komplett lokaler Spickzettel für die nützlichsten Tastenkürzel auf macOS, Windows, Linux Mint (Cinnamon) und KDE Plasma. Für die Linux-Systeme wird eine Windows-Tastatur angenommen. Kein Build, kein Server, kein Internet: einfach `index.html` im Browser öffnen.
 
 ## Loslegen
 
@@ -15,10 +15,9 @@ Alles läuft offline. Schriften, Styles und Logik liegen im Ordner `assets/`, es
 
 - **44 Tastenkürzel in 7 Bereichen** – Grundlagen, Text & Cursor, Browser, Screenshots, Fenster, Dateien, System – jeweils mit eigener Belegung für macOS, Windows, Linux Mint und KDE Plasma.
 - **System-Umschalter** mit passendem Farbschema (Koralle für Mac, Blau für Windows, Grün für Linux Mint, KDE-Blau für KDE Plasma). Auch das Logo oben links wechselt mit dem System (⌘, Windows-Logo, Mint-Blatt, KDE-Zahnrad), und die Windows-Taste erscheint als Windows-Symbol statt als Text „Win“. Die Auswahl wird im Browser gemerkt; beim ersten Besuch wird das System erkannt (Linux → Linux Mint, da Browser nicht verraten, ob Mint oder Plasma läuft).
-- **Suche mit Schnelltreffern** im Hero und in der Werkzeugleiste. Sucht in Titeln, Beschreibungen, Bereichen, Stichwörtern und Tastennamen aller Systeme – inklusive Umlaut-Varianten wie `zurueck` für `zurück`. „Linux“, „Mint“, „Cinnamon“, „KDE“, „Plasma“, „Dolphin“ oder „Spectacle“ finden die passenden Kürzel.
+- **Suche mit Schnelltreffern** im Hero und in der Werkzeugleiste. Sucht in Titeln, Beschreibungen, Bereichen, Stichwörtern und Tastennamen aller Systeme – inklusive Umlaut-Varianten wie `zurueck` für `zurück`. „Linux“, „Mint“, „Cinnamon“, „KDE“, „Plasma“, „Dolphin“ oder „Spectacle“ finden die passenden Kürzel; auch die Linux-Namen `Super`, `Meta`, `Umschalt` und `Eingabe` treffen die passenden Karten.
 - **Bereichsfilter** als Chips und **Merkzettel**: Karten per Stern speichern, oben oder in der Leiste „Nur Gemerkte“ anzeigen. Der Merkzettel bleibt lokal im Browser (`localStorage`).
 - **Vergleichstabelle:** sechs wichtige Griffe, direkt untereinander für Mac, Windows, Linux Mint und KDE Plasma, mit Merkregel.
-- **Trockenübung:** sechs zufällige Fragen pro Runde, vier Antwortmöglichkeiten, direktes Feedback und Auswertung. Die Runde wird beim Systemwechsel neu gestartet.
 - **Druckansicht:** über „Drucken“ oder die Fußzeile – eine aufgeräumte zweispaltige Liste nur mit den Shortcuts (die aktuell gewählte Systemseite).
 - **Responsive** von 320 px bis zum großen Desktop, mit sichtbaren Fokusringen, `prefers-reduced-motion` und Screenreader-Ansagen.
 
@@ -41,8 +40,8 @@ Die Tasten `1` bis `4` sind nur aktiv, wenn du nicht gerade in einem Eingabefeld
 index.html                 Seitengerüst, alle statischen Texte und Sektionen
 assets/
   css/styles.css           Styling, Tokens, Responsive, Druck, reduzierte Bewegung
-  js/shortcuts.js          Inhalte: Bereiche, 44 Shortcuts, Hero-Auswahl, Vergleich, Quizfragen
-  js/app.js                Rendering, Suche, Filter, Merkzettel, Karussell, Quiz, Tastatur
+  js/shortcuts.js          Inhalte: Bereiche, 44 Shortcuts, Hero-Auswahl, Vergleich
+  js/app.js                Rendering, Suche, Filter, Merkzettel, Karussell, Tastatur
   fonts/                   lokal eingebundene Webfonts inkl. Lizenz
   favicon.svg
 README.md
@@ -71,20 +70,21 @@ Möchtest du ein Kürzel ergänzen oder korrigieren? Alle Inhalte stehen in `ass
 - Äußere Array-Ebene = Reihenfolge der Schritte (wird als „dann“ dargestellt).
 - Innere Array-Ebene = gleichzeitig gedrückte Tasten. Die letzte Taste eines Schritts wird farbig hervorgehoben.
 - Zweischritt-Beispiel: `[["⇧", "⌘", "4"], ["Leertaste"]]` ergibt `⇧ ⌘ 4 dann Leertaste`.
-- `keys.mint: null` oder `keys.kde: null` bedeutet: Für dieses System ist kein Standard-Kürzel belegt. Die Karte zeigt dann „Kein Standard-Kürzel“, und die Beschreibung nennt den praktischen Weg. Die Trockenübung lässt solche Einträge automatisch aus.
+- `keys.mint: null` oder `keys.kde: null` bedeutet: Für dieses System ist kein Standard-Kürzel belegt. Die Karte zeigt dann „Kein Standard-Kürzel“, und die Beschreibung nennt den praktischen Weg.
 
 ## Genauigkeit
 
 Die Kürzel orientieren sich an den Standardbelegungen aktueller macOS-, Windows-, Linux-Mint- (Cinnamon) und KDE-Plasma-Versionen (Plasma 6) sowie gängiger Browser (Chrome, Edge, Firefox, Safari) und Dateimanager. Einige Kürzel sind app- oder herstellerabhängig; wo das wichtig ist, steht ein Hinweis in der Beschreibung.
 
-- **Windows:** `Strg`, `Shift`, `Alt`, `Win` (wird als Windows-Logo dargestellt), `Entf`, `Druck`, `Pos1`, `Ende`, `Backspace`.
-- **Linux Mint (Cinnamon):** `Strg` = Ctrl, `Umschalt` = Shift, `Super` = Windows-/Meta-Taste, `Alt`, `Eingabe` = Enter, `Entf` = Delete, `Druck` = Print, `Pos1`, `Ende`, `Backspace`. Beispiele: Screenshots über `Umschalt+Druck` (Auswahl), `Druck` (ganzer Bildschirm) und `Alt+Druck` (aktives Fenster); Bildschirmaufnahme `Strg+Alt+Umschalt+R`; Systemsuche `Super`; Fenster-Übersicht `Strg+Alt+↓`; Nemo: neuer Ordner `Strg+Umschalt+N`, Umbenennen `F2`, Info `Alt+Eingabe`.
-- **Bewusste Sonderfälle unter Linux Mint:** Für „Fenster minimieren“ und „Task-Manager öffnen“ ist in Cinnamon standardmäßig keine Taste belegt (die Karten erklären den Weg über Fenstermenü bzw. Systemüberwachung). Emojis werden über die Unicode-Eingabe von GTK/IBus eingefügt (`Strg+Umschalt+U`, Hex-Code, `Eingabe`) – das klappt nicht in jeder App. Das private Fenster öffnet in Firefox mit `Strg+Umschalt+P`, in Chrome/Chromium mit `Strg+Umschalt+N`; die Karte zeigt die Firefox-Variante als Standard unter Mint und nennt die Alternative. `Strg+Q` zum Beenden ist in Firefox, VS Code, LibreOffice und Nemo belegt, nicht in jeder App.
-- **KDE Plasma 6:** `Strg` = Ctrl, `Umschalt` = Shift, `Meta` = Super-/Windows-Taste, `Alt`, `Eingabe` = Enter, `Entf` = Delete, `Druck` = Print, `Pos1`, `Ende`, `Bild ↑`/`Bild ↓` = Page Up/Page Down, `Backspace`. Die Belegungen folgen den Standard-Kürzeln von KWin, Spectacle, Dolphin, KRunner und den KDE-Standardaktionen (`KStandardShortcut`):
-  - **KWin:** Fenster wechseln `Alt+Tab` (auch `Meta+Tab`), Übersicht `Meta+W`, schließen `Alt+F4`, minimieren `Meta+Bild ↓`, Desktop freilegen `Meta+D` („Blick auf die Arbeitsfläche“), sperren `Meta+L`, Tastatursprache wechseln `Meta+Alt+K`.
-  - **Spectacle:** `Druck` startet die Bereichsauswahl (Standard-Aktion beim Start; alternativ `Meta+Umschalt+S`), `Umschalt+Druck` nimmt den ganzen Bildschirm auf, `Meta+Druck` das aktive Fenster, `Meta+Alt+R` startet und stoppt die Bildschirmaufnahme.
-  - **Dolphin:** neues Fenster `Strg+N`, neuer Ordner `Strg+Umschalt+N`, Umbenennen `F2`, Papierkorb `Entf`, endgültig löschen `Umschalt+Entf`, Eigenschaften `Alt+Eingabe`. Eine Leertaste-Schnellvorschau wie im Finder gibt es in Dolphin nicht; `F12` blendet stattdessen Vorschaubilder in der Dateiliste ein und aus.
-  - **KRunner & Emoji:** KRunner öffnet mit `Alt+Leertaste` (auch `Alt+F2`), die Emoji-Auswahl mit `Meta+.`. Für den Task-Manager (Systemüberwachung) ist kein Standard-Kürzel belegt – die Karte nennt den Weg über KRunner. `Strg+Q` beendet KDE-Programme wie Dolphin und Kate, nicht jede App. Das private Fenster öffnet in Firefox mit `Strg+Umschalt+P`, in Chrome/Chromium mit `Strg+Umschalt+N`. „Zeile verschieben“ (`Alt+↑/↓`) bezieht sich wie bei den anderen Systemen auf Code-Editoren wie VS Code, nicht auf einen KDE-Standard.
+- **Windows:** `Strg`, `Shift`, `Alt`, die Windows-Taste (erscheint als Windows-Logo), `Entf`, `Druck`, `Pos1`, `Ende`, `Backspace`.
+- **Linux auf Windows-Tastaturen:** Für Linux Mint und KDE Plasma wird eine Windows-Tastatur angenommen. Die Tasten heißen deshalb wie unter Windows: `Strg`, `Shift` (Linux: Umschalt), `Enter` (Linux: Eingabe), `Alt`, `Entf`, `Druck`, `Pos1`, `Ende`, `Bild ↑`/`Bild ↓` (Page Up/Page Down), `Backspace`; die Windows-Taste (Linux: Super bzw. Meta) erscheint als Windows-Logo.
+- **Linux Mint (Cinnamon):** Beispiele: Screenshots über `Shift+Druck` (Auswahl), `Druck` (ganzer Bildschirm) und `Alt+Druck` (aktives Fenster); Bildschirmaufnahme `Strg+Alt+Shift+R`; Systemsuche Windows-Taste (Linux: Super); Fenster-Übersicht `Strg+Alt+↓`; Nemo: neuer Ordner `Strg+Shift+N`, Umbenennen `F2`, Info `Alt+Enter`.
+- **Bewusste Sonderfälle unter Linux Mint:** Für „Fenster minimieren“ und „Task-Manager öffnen“ ist in Cinnamon standardmäßig keine Taste belegt (die Karten erklären den Weg über Fenstermenü bzw. Systemüberwachung). Emojis werden über die Unicode-Eingabe von GTK/IBus eingefügt (`Strg+Shift+U`, Hex-Code, `Enter`) – das klappt nicht in jeder App. Das private Fenster öffnet in Firefox mit `Strg+Shift+P`, in Chrome/Chromium mit `Strg+Shift+N`; die Karte zeigt die Firefox-Variante als Standard unter Mint und nennt die Alternative. `Strg+Q` zum Beenden ist in Firefox, VS Code, LibreOffice und Nemo belegt, nicht in jeder App.
+- **KDE Plasma 6:** Die Belegungen folgen den Standard-Kürzeln von KWin, Spectacle, Dolphin, KRunner und den KDE-Standardaktionen (`KStandardShortcut`) – dargestellt mit Windows-Tastaturbezeichnungen (Windows-Taste = Meta):
+  - **KWin:** Fenster wechseln `Alt+Tab` (auch Windows-Taste+Tab), Übersicht Windows-Taste+W, schließen `Alt+F4`, minimieren Windows-Taste+Bild ↓, Desktop freilegen Windows-Taste+D („Blick auf die Arbeitsfläche“), sperren Windows-Taste+L, Tastatursprache wechseln Windows-Taste+Alt+K.
+  - **Spectacle:** `Druck` startet die Bereichsauswahl (Standard-Aktion beim Start; alternativ Windows-Taste+Shift+S), `Shift+Druck` nimmt den ganzen Bildschirm auf, Windows-Taste+Druck das aktive Fenster, Windows-Taste+Alt+R startet und stoppt die Bildschirmaufnahme.
+  - **Dolphin:** neues Fenster `Strg+N`, neuer Ordner `Strg+Shift+N`, Umbenennen `F2`, Papierkorb `Entf`, endgültig löschen `Shift+Entf`, Eigenschaften `Alt+Enter`. Eine Leertaste-Schnellvorschau wie im Finder gibt es in Dolphin nicht; `F12` blendet stattdessen Vorschaubilder in der Dateiliste ein und aus.
+  - **KRunner & Emoji:** KRunner öffnet mit `Alt+Leertaste` (auch `Alt+F2`), die Emoji-Auswahl mit Windows-Taste+`.` (Punkt). Für den Task-Manager (Systemüberwachung) ist kein Standard-Kürzel belegt – die Karte nennt den Weg über KRunner. `Strg+Q` beendet KDE-Programme wie Dolphin und Kate, nicht jede App. Das private Fenster öffnet in Firefox mit `Strg+Shift+P`, in Chrome/Chromium mit `Strg+Shift+N`. „Zeile verschieben“ (`Alt+↑/↓`) bezieht sich wie bei den anderen Systemen auf Code-Editoren wie VS Code, nicht auf einen KDE-Standard.
 
 ## Datenschutz & Technik
 

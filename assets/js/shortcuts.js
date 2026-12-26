@@ -49,9 +49,9 @@
         mac: "Eine rückgängig gemachte Aktion wiederherstellen.",
         win: "Eine rückgängig gemachte Aktion wiederherstellen.",
         mint: "Eine rückgängig gemachte Aktion wiederherstellen – in Nemo und manchen Apps klappt auch Strg+Y.",
-        kde: "Eine rückgängig gemachte Aktion wiederherstellen – in KDE-Programmen mit Strg+Umschalt+Z."
+        kde: "Eine rückgängig gemachte Aktion wiederherstellen – in KDE-Programmen mit Strg+Shift+Z."
       },
-      keys: { mac: [["⇧", "⌘", "Z"]], win: [["Strg", "Y"]], mint: [["Strg", "Umschalt", "Z"]], kde: [["Strg", "Umschalt", "Z"]] },
+      keys: { mac: [["⇧", "⌘", "Z"]], win: [["Strg", "Y"]], mint: [["Strg", "Shift", "Z"]], kde: [["Strg", "Shift", "Z"]] },
       keywords: ["redo", "vorwärts", "wiederherstellen", "wiederholen"]
     },
     {
@@ -121,7 +121,7 @@
     {
       id: "reopenTab", cat: "browser", title: "Tab wieder öffnen",
       desc: "Einen versehentlich geschlossenen Tab zurückholen – auch mehrfach hintereinander.",
-      keys: { mac: [["⇧", "⌘", "T"]], win: [["Strg", "Shift", "T"]], mint: [["Strg", "Umschalt", "T"]], kde: [["Strg", "Umschalt", "T"]] },
+      keys: { mac: [["⇧", "⌘", "T"]], win: [["Strg", "Shift", "T"]], mint: [["Strg", "Shift", "T"]], kde: [["Strg", "Shift", "T"]] },
       keywords: ["tab", "wieder", "öffnen", "oeffnen", "reopen", "zurück", "versehentlich"]
     },
     {
@@ -141,10 +141,10 @@
       desc: {
         mac: "Inkognito- oder Privatfenster öffnen (Safari/Chrome: ⇧⌘N, Firefox: ⇧⌘P).",
         win: "Inkognito- oder Privatfenster öffnen (Chrome/Edge: Strg+Shift+N, Firefox: Strg+Shift+P).",
-        mint: "Privates Fenster öffnen – in Firefox (Standard unter Mint) mit Strg+Umschalt+P, in Chrome/Chromium mit Strg+Umschalt+N.",
-        kde: "Privates Fenster öffnen – in Firefox mit Strg+Umschalt+P, in Chrome/Chromium mit Strg+Umschalt+N."
+        mint: "Privates Fenster öffnen – in Firefox (Standard unter Mint) mit Strg+Shift+P, in Chrome/Chromium mit Strg+Shift+N.",
+        kde: "Privates Fenster öffnen – in Firefox mit Strg+Shift+P, in Chrome/Chromium mit Strg+Shift+N."
       },
-      keys: { mac: [["⇧", "⌘", "N"]], win: [["Strg", "Shift", "N"]], mint: [["Strg", "Umschalt", "P"]], kde: [["Strg", "Umschalt", "P"]] },
+      keys: { mac: [["⇧", "⌘", "N"]], win: [["Strg", "Shift", "N"]], mint: [["Strg", "Shift", "P"]], kde: [["Strg", "Shift", "P"]] },
       keywords: ["inkognito", "privat", "private", "incognito", "fenster", "browser"]
     },
     {
@@ -167,9 +167,9 @@
         mac: "Mit der Maus einen Bildausschnitt auswählen und aufnehmen.",
         win: "Mit der Maus einen Bildausschnitt auswählen und aufnehmen.",
         mint: "Mit der Maus einen Bildausschnitt auswählen und aufnehmen.",
-        kde: "Mit der Maus einen Bildausschnitt auswählen und aufnehmen – Druck startet Spectacle direkt in der Auswahl (alternativ Meta+Umschalt+S)."
+        kde: "Mit der Maus einen Bildausschnitt auswählen und aufnehmen – Druck startet Spectacle direkt in der Auswahl (alternativ Windows-Taste+Shift+S)."
       },
-      keys: { mac: [["⇧", "⌘", "4"]], win: [["Win", "Shift", "S"]], mint: [["Umschalt", "Druck"]], kde: [["Druck"]] },
+      keys: { mac: [["⇧", "⌘", "4"]], win: [["Win", "Shift", "S"]], mint: [["Shift", "Druck"]], kde: [["Druck"]] },
       keywords: ["screenshot", "auswahl", "ausschnitt", "bildschirm", "foto", "snip", "aufnehmen", "spectacle"]
     },
     {
@@ -180,7 +180,7 @@
         mint: "Den kompletten Bildschirm aufnehmen – öffnet den Screenshot-Editor von Mint oder speichert direkt, je nach Einstellung.",
         kde: "Den kompletten Bildschirm aufnehmen – Spectacle öffnet das Bild anschließend in der Vorschau zum Speichern oder Kopieren."
       },
-      keys: { mac: [["⇧", "⌘", "3"]], win: [["Win", "Druck"]], mint: [["Druck"]], kde: [["Umschalt", "Druck"]] },
+      keys: { mac: [["⇧", "⌘", "3"]], win: [["Win", "Druck"]], mint: [["Druck"]], kde: [["Shift", "Druck"]] },
       keywords: ["screenshot", "bildschirm", "komplett", "ganz", "foto", "druck", "print", "spectacle"]
     },
     {
@@ -191,7 +191,7 @@
         mint: "Gezielt nur das aktive Fenster im Vordergrund aufnehmen.",
         kde: "Gezielt nur das aktive Fenster im Vordergrund aufnehmen – in Spectacle heißt das „Schnappschuss des aktiven Fensters“."
       },
-      keys: { mac: [["⇧", "⌘", "4"], ["Leertaste"]], win: [["Alt", "Druck"]], mint: [["Alt", "Druck"]], kde: [["Meta", "Druck"]] },
+      keys: { mac: [["⇧", "⌘", "4"], ["Leertaste"]], win: [["Alt", "Druck"]], mint: [["Alt", "Druck"]], kde: [["Win", "Druck"]] },
       keywords: ["screenshot", "fenster", "aktiv", "vordergrund", "foto", "aufnehmen", "spectacle"]
     },
     {
@@ -202,7 +202,7 @@
         mint: "Bildschirmaufnahme starten und mit demselben Kürzel wieder stoppen – Cinnamon zeichnet den Desktop als Video auf.",
         kde: "Bildschirmaufnahme starten und mit demselben Kürzel wieder stoppen – Spectacle zeichnet den Bildschirm als Video auf."
       },
-      keys: { mac: [["⇧", "⌘", "5"]], win: [["Win", "Alt", "R"]], mint: [["Strg", "Alt", "Umschalt", "R"]], kde: [["Meta", "Alt", "R"]] },
+      keys: { mac: [["⇧", "⌘", "5"]], win: [["Win", "Alt", "R"]], mint: [["Strg", "Alt", "Shift", "R"]], kde: [["Win", "Alt", "R"]] },
       keywords: ["video", "aufnehmen", "aufnahme", "record", "screen", "bildschirm", "game bar", "spectacle"]
     },
 
@@ -213,7 +213,7 @@
         mac: "Schnell zwischen offenen Apps wechseln: Taste halten und mit Tab weiterzappen.",
         win: "Schnell zwischen offenen Apps wechseln: Taste halten und mit Tab weiterzappen.",
         mint: "Schnell zwischen offenen Fenstern wechseln: Alt halten und mit Tab weiterzappen.",
-        kde: "Schnell zwischen offenen Fenstern wechseln: Alt halten und mit Tab weiterzappen – KWin kennt auch Meta+Tab."
+        kde: "Schnell zwischen offenen Fenstern wechseln: Alt halten und mit Tab weiterzappen – KWin kennt auch Windows-Taste+Tab."
       },
       keys: { mac: [["⌘", "Tab"]], win: [["Alt", "Tab"]], mint: [["Alt", "Tab"]], kde: [["Alt", "Tab"]] },
       keywords: ["app", "wechseln", "switcher", "task", "alt tab", "cmd tab", "fenster", "kwin"]
@@ -224,9 +224,9 @@
         mac: "Alle offenen Fenster auf einen Blick sehen – Mission Control.",
         win: "Alle offenen Fenster auf einen Blick sehen – Task View mit virtuellen Desktops.",
         mint: "Alle offenen Fenster auf einen Blick sehen – die Fensterübersicht von Cinnamon. Mit Strg+Alt+↑ kommst du zur Arbeitsflächen-Übersicht.",
-        kde: "Alle offenen Fenster auf einen Blick sehen – die Übersicht von Plasma (KWin). Meta+G zeigt alle Fenster im Raster."
+        kde: "Alle offenen Fenster auf einen Blick sehen – die Übersicht von Plasma (KWin). Windows-Taste+G zeigt alle Fenster im Raster."
       },
-      keys: { mac: [["⌃", "↑"]], win: [["Win", "Tab"]], mint: [["Strg", "Alt", "↓"]], kde: [["Meta", "W"]] },
+      keys: { mac: [["⌃", "↑"]], win: [["Win", "Tab"]], mint: [["Strg", "Alt", "↓"]], kde: [["Win", "W"]] },
       keywords: ["mission control", "task view", "übersicht", "uebersicht", "fenster", "desktop", "virtual", "kwin"]
     },
     {
@@ -263,9 +263,9 @@
         mac: "Das aktive Fenster in den Dock legen.",
         win: "Das aktive Fenster minimieren – bei einem maximierten Fenster ggf. zweimal drücken.",
         mint: "Cinnamon belegt dafür standardmäßig keine Taste. Öffne mit Alt+Leertaste das Fenstermenü und wähle „Minimieren“ – oder vergib in den Systemeinstellungen unter Tastatur → Tastenkürzel → Fenster ein eigenes Kürzel.",
-        kde: "Das aktive Fenster minimieren – KWin belegt dafür Meta+Bild ↓ (Bild abwärts)."
+        kde: "Das aktive Fenster minimieren – KWin belegt dafür Windows-Taste+Bild ↓ (Bild abwärts)."
       },
-      keys: { mac: [["⌘", "M"]], win: [["Win", "↓"]], mint: null, kde: [["Meta", "Bild ↓"]] },
+      keys: { mac: [["⌘", "M"]], win: [["Win", "↓"]], mint: null, kde: [["Win", "Bild ↓"]] },
       keywords: ["minimieren", "dock", "fenster", "verkleinern", "minimize", "alt leertaste", "fenstermenü", "kwin"]
     },
     {
@@ -276,7 +276,7 @@
         mint: "Alle Fenster ausblenden und den Desktop freilegen – mit demselben Kürzel holst du sie zurück.",
         kde: "Alle Fenster ausblenden und den Desktop freilegen – mit demselben Kürzel holst du sie zurück (KWin: „Blick auf die Arbeitsfläche“)."
       },
-      keys: { mac: [["⌥", "⌘", "M"]], win: [["Win", "M"]], mint: [["Super", "D"]], kde: [["Meta", "D"]] },
+      keys: { mac: [["⌥", "⌘", "M"]], win: [["Win", "M"]], mint: [["Win", "D"]], kde: [["Win", "D"]] },
       keywords: ["alle", "minimieren", "desktop", "fenster", "aufräumen", "aufraeumen", "kwin"]
     },
 
@@ -295,7 +295,7 @@
     {
       id: "newFolder", cat: "files", title: "Neuer Ordner",
       desc: "Im Dateimanager einen neuen Ordner anlegen.",
-      keys: { mac: [["⇧", "⌘", "N"]], win: [["Strg", "Shift", "N"]], mint: [["Strg", "Umschalt", "N"]], kde: [["Strg", "Umschalt", "N"]] },
+      keys: { mac: [["⇧", "⌘", "N"]], win: [["Strg", "Shift", "N"]], mint: [["Strg", "Shift", "N"]], kde: [["Strg", "Shift", "N"]] },
       keywords: ["ordner", "folder", "neu", "anlegen", "erstellen", "datei", "dolphin"]
     },
     {
@@ -313,7 +313,7 @@
     {
       id: "deletePermanent", cat: "files", title: "Endgültig löschen",
       desc: "Dateien sofort und ohne Umweg über den Papierkorb löschen.",
-      keys: { mac: [["⌥", "⌘", "⌫"]], win: [["Shift", "Entf"]], mint: [["Umschalt", "Entf"]], kde: [["Umschalt", "Entf"]] },
+      keys: { mac: [["⌥", "⌘", "⌫"]], win: [["Shift", "Entf"]], mint: [["Shift", "Entf"]], kde: [["Shift", "Entf"]] },
       keywords: ["löschen", "loeschen", "endgültig", "endgueltig", "papierkorb", "delete", "entf", "dolphin"]
     },
     {
@@ -322,9 +322,9 @@
         mac: "Größe, Typ, Ort und weitere Details zur ausgewählten Datei anzeigen.",
         win: "Größe, Typ, Ort und weitere Details zur ausgewählten Datei anzeigen.",
         mint: "Größe, Typ, Ort und weitere Details zur ausgewählten Datei anzeigen (in Nemo auch mit Strg+I).",
-        kde: "Größe, Typ, Ort und weitere Details zur ausgewählten Datei anzeigen – in Dolphin mit Alt+Eingabe."
+        kde: "Größe, Typ, Ort und weitere Details zur ausgewählten Datei anzeigen – in Dolphin mit Alt+Enter."
       },
-      keys: { mac: [["⌘", "I"]], win: [["Alt", "Enter"]], mint: [["Alt", "Eingabe"]], kde: [["Alt", "Eingabe"]] },
+      keys: { mac: [["⌘", "I"]], win: [["Alt", "Enter"]], mint: [["Alt", "Enter"]], kde: [["Alt", "Enter"]] },
       keywords: ["info", "informationen", "eigenschaften", "details", "größe", "groesse", "datei", "dolphin"]
     },
     {
@@ -348,7 +348,7 @@
         mint: "Das Cinnamon-Menü öffnen und direkt lostippen, um Apps zu finden und zu starten.",
         kde: "KRunner öffnen: Apps, Dateien, Rechner und mehr finden – Alt+F2 funktioniert ebenfalls."
       },
-      keys: { mac: [["⌘", "Leertaste"]], win: [["Win", "S"]], mint: [["Super"]], kde: [["Alt", "Leertaste"]] },
+      keys: { mac: [["⌘", "Leertaste"]], win: [["Win", "S"]], mint: [["Win"]], kde: [["Alt", "Leertaste"]] },
       keywords: ["spotlight", "suche", "search", "windows suche", "startmenü", "startmenue", "cinnamon", "krunner", "menü", "app", "apps", "finden", "start"]
     },
     {
@@ -356,14 +356,14 @@
       desc: {
         mac: "Die Zeichenauswahl öffnen und Emojis, Symbole oder Sonderzeichen einfügen.",
         win: "Die Emoji-Auswahl öffnen und Emojis, Symbole oder Sonderzeichen einfügen.",
-        mint: "Emojis und Sonderzeichen über ihren Unicode-Code einfügen: Strg+Umschalt+U, Hex-Code tippen (z. B. 1F600 für 😀), Eingabe – klappt in vielen GTK-Apps wie dem Texteditor oder Nemo.",
+        mint: "Emojis und Sonderzeichen über ihren Unicode-Code einfügen: Strg+Shift+U, Hex-Code tippen (z. B. 1F600 für 😀), Enter – klappt in vielen GTK-Apps wie dem Texteditor oder Nemo.",
         kde: "Die Emoji-Auswahl von Plasma öffnen und Emojis, Symbole oder Sonderzeichen einfügen."
       },
       keys: {
         mac: [["⌃", "⌘", "Leertaste"]],
         win: [["Win", "."]],
-        mint: [["Strg", "Umschalt", "U"], ["1F600"], ["Eingabe"]],
-        kde: [["Meta", "."]]
+        mint: [["Strg", "Shift", "U"], ["1F600"], ["Enter"]],
+        kde: [["Win", "."]]
       },
       keywords: ["emoji", "emojis", "sonderzeichen", "symbole", "zeichen", "smiley", "tastatur", "unicode", "hex"]
     },
@@ -372,7 +372,7 @@
       desc: {
         mac: "Das Fenster „Sofort beenden“ öffnen, um eine hängende App zu schließen.",
         win: "Den Task-Manager direkt öffnen, um Prozesse zu prüfen oder Apps zu beenden.",
-        mint: "Cinnamon hat dafür kein Standard-Kürzel. Öffne das Menü mit Super und tippe „Systemüberwachung“ (oder „System Monitor“) – dort beendest du hängende Programme.",
+        mint: "Cinnamon hat dafür kein Standard-Kürzel. Öffne das Menü mit der Windows-Taste und tippe „Systemüberwachung“ (oder „System Monitor“) – dort beendest du hängende Programme.",
         kde: "Plasma belegt dafür kein Standard-Kürzel. Öffne KRunner (Alt+Leertaste) und tippe „Systemüberwachung“ – dort beendest du hängende Programme."
       },
       keys: { mac: [["⌥", "⌘", "Esc"]], win: [["Strg", "Shift", "Esc"]], mint: null, kde: null },
@@ -381,7 +381,7 @@
     {
       id: "lock", cat: "system", title: "Bildschirm sperren",
       desc: "Den Rechner sofort sperren, wenn du kurz weggehst.",
-      keys: { mac: [["⌃", "⌘", "Q"]], win: [["Win", "L"]], mint: [["Strg", "Alt", "L"]], kde: [["Meta", "L"]] },
+      keys: { mac: [["⌃", "⌘", "Q"]], win: [["Win", "L"]], mint: [["Strg", "Alt", "L"]], kde: [["Win", "L"]] },
       keywords: ["sperren", "lock", "bildschirm", "abmelden", "sicherheit", "weggehen"]
     },
     {
@@ -392,7 +392,7 @@
         mint: "Zwischen den Tastaturlayouts wechseln, z. B. Deutsch und Englisch (in den Tastatureinstellungen anpassbar).",
         kde: "Zwischen den Tastaturlayouts wechseln, z. B. Deutsch und Englisch (in den KDE-Systemeinstellungen anpassbar)."
       },
-      keys: { mac: [["⌃", "Leertaste"]], win: [["Win", "Leertaste"]], mint: [["Super", "Leertaste"]], kde: [["Meta", "Alt", "K"]] },
+      keys: { mac: [["⌃", "Leertaste"]], win: [["Win", "Leertaste"]], mint: [["Win", "Leertaste"]], kde: [["Win", "Alt", "K"]] },
       keywords: ["sprache", "tastatur", "layout", "eingabequelle", "englisch", "deutsch", "wechseln"]
     }
   ];
@@ -406,19 +406,5 @@
   /* Übersetzungstabelle: Mac ↔ Windows ↔ Linux Mint ↔ KDE Plasma */
   const compare = ["copy", "jumpWord", "lineStartEnd", "docStartEnd", "windowOverview", "osSearch"];
 
-  /* Fragen für die Trockenübung (bewusst nur Kürzel mit klaren Standard-Tasten) */
-  const quiz = [
-    { id: "undo",      prompt: "Ein Klick zu viel – du willst die letzte Aktion rückgängig machen." },
-    { id: "copy",      prompt: "Du willst markierten Text in die Zwischenablage kopieren." },
-    { id: "newTab",    prompt: "Du möchtest im Browser einen neuen Tab öffnen." },
-    { id: "reopenTab", prompt: "Ein Tab war versehentlich zu – öffne ihn wieder." },
-    { id: "screenshotSelect", prompt: "Du brauchst nur einen Ausschnitt deines Bildschirms." },
-    { id: "switchApp", prompt: "Du willst schnell zur zuletzt benutzten App wechseln." },
-    { id: "osSearch",  prompt: "Du willst eine App blitzschnell starten – öffne die Systemsuche." },
-    { id: "lock",      prompt: "Du gehst kurz weg und willst den Bildschirm sperren." },
-    { id: "newFolder", prompt: "Du brauchst im Dateimanager einen neuen Ordner." },
-    { id: "emoji",     prompt: "Du willst in ein Textfeld ein Emoji einfügen – öffne die Zeichenauswahl." }
-  ];
-
-  window.TASTENATLAS = { categories, shortcuts, featured, ticker, compare, quiz };
+  window.TASTENATLAS = { categories, shortcuts, featured, ticker, compare };
 })();
