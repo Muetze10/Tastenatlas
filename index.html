@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Tastenatlas – Die besten Tastenkürzel für Mac, Windows &amp; Linux Mint</title>
-  <meta name="description" content="Der lokale Spickzettel für die nützlichsten Tastenkürzel auf macOS, Windows und Linux Mint: durchsuchbar, filterbar, mit Merkzettel und Trockenübung.">
+  <title>Tastenatlas – Die besten Tastenkürzel für Mac, Windows, Linux Mint &amp; KDE Plasma</title>
+  <meta name="description" content="Der lokale Spickzettel für die nützlichsten Tastenkürzel auf macOS, Windows, Linux Mint und KDE Plasma: durchsuchbar, filterbar, mit Merkzettel und Trockenübung.">
   <meta name="theme-color" content="#F2EDE3">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/css/styles.css">
@@ -20,7 +20,7 @@
         <span class="brand__mark" aria-hidden="true">⌘</span>
         <span class="brand__text">
           <span class="brand__name">Tastenatlas</span>
-          <span class="brand__sub">Mac <span aria-hidden="true">×</span> <svg class="brand__win" viewBox="0 0 16 16" role="img" aria-label="Windows"><path fill="currentColor" d="M1 2.7 7.2 1.8v5.9H1V2.7Zm6.9-1L15 .5v7.2H7.9V1.7ZM1 8.4h6.2v5.9L1 13.3V8.4Zm6.9 0H15v7.1l-7.1-1V8.4Z"/></svg> <span aria-hidden="true">×</span> Mint</span>
+          <span class="brand__sub">Mac <span aria-hidden="true">×</span> <svg class="brand__win" viewBox="0 0 16 16" role="img" aria-label="Windows"><path fill="currentColor" d="M1 2.7 7.2 1.8v5.9H1V2.7Zm6.9-1L15 .5v7.2H7.9V1.7ZM1 8.4h6.2v5.9L1 13.3V8.4Zm6.9 0H15v7.1l-7.1-1V8.4Z"/></svg> <span aria-hidden="true">×</span> Mint <span aria-hidden="true">×</span> KDE</span>
         </span>
       </a>
 
@@ -48,6 +48,12 @@
             </span>
             <span class="os-option__label" aria-hidden="true">Linux Mint</span>
           </button>
+          <button type="button" class="os-option" data-os="kde" aria-pressed="false" aria-label="KDE Plasma" title="KDE Plasma (Taste 4)">
+            <span class="os-option__icon os-option__icon--kde" aria-hidden="true">
+              <svg viewBox="2.475 2.98 28.6 28.6" width="14" height="14" fill="currentColor"><g transform="translate(0 -263.13)"><path d="m18.8061 267.477-4.30242.41187v17.7156l4.25685-.64088v-7.55326l5.72205 8.37759 4.48586-1.41935-5.85934-8.05685 5.90521-7.59912-4.57729-1.05245-5.67649 7.59883zm-9.75254 4.31712c-.04858.005-.09551.0265-.13199.0632l-1.68863 1.68833c-.071.0712-.08437.18161-.03203.26782l1.97702 3.25614c-.35065.5895-.63169 1.22509-.83255 1.89559l-3.6295.75494c-.10098.0209-.17374.11039-.17374.21402v2.38772c0 .10098.06909.18844.16639.21196l3.52278.86107c.18786.77655.47897 1.51268.86372 2.18928l-2.03906 3.10944c-.05689.0869-.045.20138.0285.27458l1.68804 1.68834c.071.0708.18183.0847.26841.0326l3.19528-1.94057c.62765.36219 1.30454.64721 2.01995.8405l.74553 3.58451c.02098.10157.11076.17375.21373.17375h2.38802c.10039 0 .188-.0685.21196-.16699l.87812-3.59186c.73745-.19902 1.43492-.49565 2.07786-.8743l3.14883 2.06463c.08658.057.20109.0456.27458-.0279l1.68863-1.68834c.07143-.0714.08422-.18182.03174-.26781l-1.14947-1.89442-.37189.11759c-.05421.0171-.11333-.003-.14522-.0503 0 0-.73319-1.07332-1.68011-2.45915-1.13197 2.21544-3.43502 3.73297-6.09453 3.73297-3.77847 0-6.84183-3.06343-6.84183-6.84212 0-2.77974 1.65799-5.17032 4.03813-6.24122v-1.76506c-.43318.15154-.85196.33425-1.24972.55092-.00029-.00027-.00058-.001-.0017-.002l-3.22292-2.11384c-.04341-.0284-.09371-.0397-.14229-.0347z"/></g></svg>
+            </span>
+            <span class="os-option__label" aria-hidden="true">KDE Plasma</span>
+          </button>
         </div>
 
         <button type="button" class="saved-btn" id="savedBtn" title="Merkzettel anzeigen">
@@ -66,7 +72,7 @@
         <div class="hero__copy">
           <p class="hero__badge">
             <span class="hero__badge-dot" aria-hidden="true"></span>
-            Spickzettel für Mac, Windows &amp; Mint
+            Spickzettel für Mac, Windows, Mint &amp; KDE Plasma
           </p>
 
           <h1 class="hero__title" id="heroTitle">
@@ -78,7 +84,7 @@
           </h1>
 
           <p class="hero__lead">
-            Die <strong><span class="js-total">44</span> Tastenkürzel</strong>, die du wirklich täglich brauchst – für macOS, Windows und Linux Mint. Schön sortiert, sofort auffindbar, null Ballast.
+            Die <strong><span class="js-total">44</span> Tastenkürzel</strong>, die du wirklich täglich brauchst – für macOS, Windows, Linux Mint und KDE Plasma. Schön sortiert, sofort auffindbar, null Ballast.
           </p>
 
           <div class="hero-search-wrap">
@@ -172,7 +178,7 @@
 
           <div class="results-bar">
             <p id="resultsCount" role="status" aria-live="polite">Alle Shortcuts werden geladen …</p>
-            <p class="results-bar__hint" aria-hidden="true"><kbd>/</kbd> Suchen <span>·</span> <kbd>1</kbd> Mac <span>·</span> <kbd>2</kbd> Windows <span>·</span> <kbd>3</kbd> Mint</p>
+            <p class="results-bar__hint" aria-hidden="true"><kbd>/</kbd> Suchen <span>·</span> <kbd>1</kbd> Mac <span>·</span> <kbd>2</kbd> Windows <span>·</span> <kbd>3</kbd> Mint <span>·</span> <kbd>4</kbd> KDE</p>
           </div>
         </div>
 
@@ -197,14 +203,14 @@
             <p class="eyebrow eyebrow--light"><span class="eyebrow__num">02</span> Übersetzen</p>
             <h2 class="section-title compare__title" id="compareTitle">Die gleiche Absicht.<br> <span class="compare__accent">Andere Tasten.</span></h2>
             <p class="compare__lead">
-              Drei Systeme, dieselbe Absicht: Wer Mac, Windows und Linux Mint parallel nutzt, muss nichts neu lernen – nur übersetzen. Hier stehen sich die sechs wichtigsten Griffe direkt gegenüber.
+              Vier Systeme, dieselbe Absicht: Wer Mac, Windows, Linux Mint und KDE Plasma parallel nutzt, muss nichts neu lernen – nur übersetzen. Hier stehen sich die sechs wichtigsten Griffe direkt gegenüber.
             </p>
           </div>
 
           <aside class="rule-card" aria-label="Merkregel">
             <p class="rule-card__kicker">Merkregel</p>
             <p class="rule-card__text">
-              Aus <strong><span class="sym">⌘</span></strong> wird unter Windows und Linux Mint fast immer <strong>Strg</strong>. Nur beim Springen durch Wörter übernimmt <strong>Strg</strong> die Rolle von <strong><span class="sym">⌥</span></strong>.
+              Aus <strong><span class="sym">⌘</span></strong> wird unter Windows, Linux Mint und KDE Plasma fast immer <strong>Strg</strong>. Nur beim Springen durch Wörter übernimmt <strong>Strg</strong> die Rolle von <strong><span class="sym">⌥</span></strong>.
             </p>
             <p class="rule-card__foot"><span class="sym">⌘</span> C → Strg C <span aria-hidden="true">·</span> <span class="sym">⌥</span> ← → Strg ←</p>
           </aside>
@@ -216,6 +222,7 @@
           <p><strong>Mac:</strong> <span class="sym">⌘</span> Cmd <span>·</span> <span class="sym">⌥</span> Option <span>·</span> <span class="sym">⇧</span> Shift <span>·</span> <span class="sym">⌃</span> Ctrl <span>·</span> <span class="sym">⌫</span> löschen</p>
           <p><strong>Windows:</strong> Strg = Ctrl <span>·</span> Shift = Umschalt <span>·</span> <svg class="legend__win" viewBox="0 0 16 16" role="img" aria-label="Windows-Logo"><path fill="currentColor" d="M1 2.7 7.2 1.8v5.9H1V2.7Zm6.9-1L15 .5v7.2H7.9V1.7ZM1 8.4h6.2v5.9L1 13.3V8.4Zm6.9 0H15v7.1l-7.1-1V8.4Z"/></svg> = Windows-Taste <span>·</span> Entf = Delete</p>
           <p><strong>Linux Mint:</strong> Strg = Ctrl <span>·</span> Umschalt = Shift <span>·</span> Super = Windows-Taste <span>·</span> Eingabe = Enter <span>·</span> Druck = Print</p>
+          <p><strong>KDE Plasma:</strong> Strg = Ctrl <span>·</span> Umschalt = Shift <span>·</span> Meta = Super-Taste <span>·</span> Eingabe = Enter <span>·</span> Druck = Print <span>·</span> Bild ↓ = Page Down</p>
         </div>
       </div>
     </section>
@@ -264,10 +271,10 @@
           <span class="brand__mark" aria-hidden="true">⌘</span>
           <span class="brand__text">
             <span class="brand__name">Tastenatlas</span>
-            <span class="brand__sub">Mac <span aria-hidden="true">×</span> <svg class="brand__win" viewBox="0 0 16 16" role="img" aria-label="Windows"><path fill="currentColor" d="M1 2.7 7.2 1.8v5.9H1V2.7Zm6.9-1L15 .5v7.2H7.9V1.7ZM1 8.4h6.2v5.9L1 13.3V8.4Zm6.9 0H15v7.1l-7.1-1V8.4Z"/></svg> <span aria-hidden="true">×</span> Mint</span>
+            <span class="brand__sub">Mac <span aria-hidden="true">×</span> <svg class="brand__win" viewBox="0 0 16 16" role="img" aria-label="Windows"><path fill="currentColor" d="M1 2.7 7.2 1.8v5.9H1V2.7Zm6.9-1L15 .5v7.2H7.9V1.7ZM1 8.4h6.2v5.9L1 13.3V8.4Zm6.9 0H15v7.1l-7.1-1V8.4Z"/></svg> <span aria-hidden="true">×</span> Mint <span aria-hidden="true">×</span> KDE</span>
           </span>
         </a>
-        <p>Ein kleiner, lokal gebauter Spickzettel für Mac, Windows &amp; Linux Mint. Keine Tracker, keine Cookies, keine Cloud – dein Merkzettel bleibt in diesem Browser.</p>
+        <p>Ein kleiner, lokal gebauter Spickzettel für Mac, Windows, Linux Mint &amp; KDE Plasma. Keine Tracker, keine Cookies, keine Cloud – dein Merkzettel bleibt in diesem Browser.</p>
       </div>
 
       <nav class="footer__col" aria-label="Fußzeilen-Navigation">
@@ -285,6 +292,7 @@
           <li><kbd>1</kbd><span>Mac anzeigen</span></li>
           <li><kbd>2</kbd><span>Windows anzeigen</span></li>
           <li><kbd>3</kbd><span>Linux Mint anzeigen</span></li>
+          <li><kbd>4</kbd><span>KDE Plasma anzeigen</span></li>
           <li><kbd>Esc</kbd><span>Suche leeren</span></li>
         </ul>
       </div>

@@ -13,8 +13,9 @@
   const STORE_OS = "tastenatlas.os.v1";
   const STORE_FAV = "tastenatlas.favorites.v1";
 
-  const OS_DATIVE = { mac: "auf dem Mac", win: "unter Windows", mint: "unter Linux Mint" };
-  const OS_LABEL = { mac: "macOS", win: "Windows", mint: "Linux Mint" };
+  const OS_DATIVE = { mac: "auf dem Mac", win: "unter Windows", mint: "unter Linux Mint", kde: "unter KDE Plasma" };
+  const OS_LABEL = { mac: "macOS", win: "Windows", mint: "Linux Mint", kde: "KDE Plasma" };
+  const KEY_TO_OS = { "1": "mac", "2": "win", "3": "mint", "4": "kde" };
 
   const STAR_PATH = "M12 2.8l2.8 5.8 6.4.9-4.6 4.5 1.1 6.4L12 17.4l-5.7 3 1.1-6.4L2.8 9.5l6.4-.9L12 2.8Z";
   const MAX_QUIZ = 6;
@@ -23,7 +24,10 @@
   const WIN_GLYPH_PATH = "M1 2.7 7.2 1.8v5.9H1V2.7Zm6.9-1L15 .5v7.2H7.9V1.7ZM1 8.4h6.2v5.9L1 13.3V8.4Zm6.9 0H15v7.1l-7.1-1V8.4Z";
   const WIN_KEY_HTML = '<svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path fill="currentColor" d="' + WIN_GLYPH_PATH + '"/></svg>';
   const MINT_GLYPH_HTML = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>';
-  const BRAND_MARKS = { mac: "⌘", win: WIN_KEY_HTML, mint: MINT_GLYPH_HTML };
+  /* KDE-Logo (K mit Zahnrad) als Inline-Glyphe für Marke & Umschalter */
+  const KDE_GLYPH_PATH = "m18.8061 267.477-4.30242.41187v17.7156l4.25685-.64088v-7.55326l5.72205 8.37759 4.48586-1.41935-5.85934-8.05685 5.90521-7.59912-4.57729-1.05245-5.67649 7.59883zm-9.75254 4.31712c-.04858.005-.09551.0265-.13199.0632l-1.68863 1.68833c-.071.0712-.08437.18161-.03203.26782l1.97702 3.25614c-.35065.5895-.63169 1.22509-.83255 1.89559l-3.6295.75494c-.10098.0209-.17374.11039-.17374.21402v2.38772c0 .10098.06909.18844.16639.21196l3.52278.86107c.18786.77655.47897 1.51268.86372 2.18928l-2.03906 3.10944c-.05689.0869-.045.20138.0285.27458l1.68804 1.68834c.071.0708.18183.0847.26841.0326l3.19528-1.94057c.62765.36219 1.30454.64721 2.01995.8405l.74553 3.58451c.02098.10157.11076.17375.21373.17375h2.38802c.10039 0 .188-.0685.21196-.16699l.87812-3.59186c.73745-.19902 1.43492-.49565 2.07786-.8743l3.14883 2.06463c.08658.057.20109.0456.27458-.0279l1.68863-1.68834c.07143-.0714.08422-.18182.03174-.26781l-1.14947-1.89442-.37189.11759c-.05421.0171-.11333-.003-.14522-.0503 0 0-.73319-1.07332-1.68011-2.45915-1.13197 2.21544-3.43502 3.73297-6.09453 3.73297-3.77847 0-6.84183-3.06343-6.84183-6.84212 0-2.77974 1.65799-5.17032 4.03813-6.24122v-1.76506c-.43318.15154-.85196.33425-1.24972.55092-.00029-.00027-.00058-.001-.0017-.002l-3.22292-2.11384c-.04341-.0284-.09371-.0397-.14229-.0347z";
+  const KDE_GLYPH_HTML = '<svg viewBox="2.475 2.98 28.6 28.6" aria-hidden="true" focusable="false"><g transform="translate(0 -263.13)"><path fill="currentColor" d="' + KDE_GLYPH_PATH + '"/></g></svg>';
+  const BRAND_MARKS = { mac: "⌘", win: WIN_KEY_HTML, mint: MINT_GLYPH_HTML, kde: KDE_GLYPH_HTML };
 
   const ICONS = {
     bolt: '<path d="M13 2 4.5 13.5H11L10 22l8.5-11.5H12L13 2Z"/>',
@@ -44,7 +48,8 @@
     "←": "Pfeil links", "→": "Pfeil rechts",
     "↑/↓": "Pfeil hoch oder runter", "←/→": "Pfeil links oder rechts",
     "Pos1 / Ende": "Position eins oder Ende",
-    "Strg": "Steuerung", "Win": "Windows-Taste", "Umschalt": "Umschalt", "Super": "Super", "Eingabe": "Eingabe", "Druck": "Druck"
+    "Strg": "Steuerung", "Win": "Windows-Taste", "Umschalt": "Umschalt", "Super": "Super", "Eingabe": "Eingabe", "Druck": "Druck",
+    "Meta": "Meta-Taste", "Bild ↑": "Bild aufwärts", "Bild ↓": "Bild abwärts"
   };
 
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -74,11 +79,12 @@
 
   function detectOS() {
     const saved = readStore(STORE_OS);
-    if (saved === "mac" || saved === "win" || saved === "mint") return saved;
+    if (saved === "mac" || saved === "win" || saved === "mint" || saved === "kde") return saved;
     const ua = navigator.userAgent || "";
     // Android meldet sich als „Linux“ – dort bleibt macOS die neutrale Voreinstellung.
     if (/android/i.test(ua)) return "mac";
     const platform = (navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || ua;
+    // Linux-Browser verraten nicht, ob Mint oder KDE Plasma läuft – Voreinstellung bleibt Mint.
     if (/linux|x11/i.test(platform)) return "mint";
     return /win/i.test(platform) ? "win" : "mac";
   }
@@ -148,12 +154,14 @@
     const macKeys = item.keys.mac || [];
     const winKeys = item.keys.win || [];
     const mintKeys = item.keys.mint || [];
+    const kdeKeys = item.keys.kde || [];
     const parts = [
-      item.title, getDesc(item, "mac"), getDesc(item, "win"), getDesc(item, "mint"),
+      item.title, getDesc(item, "mac"), getDesc(item, "win"), getDesc(item, "mint"), getDesc(item, "kde"),
       cat.name, (item.keywords || []).join(" "),
-      keysLabel(item.keys.mac), keysLabel(item.keys.win), keysLabel(item.keys.mint),
-      macKeys.flat().join(" "), winKeys.flat().join(" "), mintKeys.flat().join(" "),
-      "mac", "macos", "windows", "win", "linux", "linux mint", "mint", "cinnamon"
+      keysLabel(item.keys.mac), keysLabel(item.keys.win), keysLabel(item.keys.mint), keysLabel(item.keys.kde),
+      macKeys.flat().join(" "), winKeys.flat().join(" "), mintKeys.flat().join(" "), kdeKeys.flat().join(" "),
+      "mac", "macos", "windows", "win", "linux", "linux mint", "mint", "cinnamon",
+      "kde", "kde plasma", "plasma"
     ];
     const raw = parts.join(" ");
     haystack.set(item.id, normalize(raw) + " " + foldGerman(raw));
@@ -572,7 +580,8 @@
   const COMPARE_SIDES = [
     { os: "mac", label: "Mac" },
     { os: "win", label: "Windows" },
-    { os: "mint", label: "Linux Mint" }
+    { os: "mint", label: "Linux Mint" },
+    { os: "kde", label: "KDE Plasma" }
   ];
 
   function renderCompare() {
@@ -952,7 +961,7 @@
     }
   });
 
-  /* Seitenshortcuts: /, 1, 2, 3, Esc */
+  /* Seitenshortcuts: /, 1, 2, 3, 4, Esc */
   function isTypingTarget(el) {
     if (!el) return false;
     const tag = el.tagName;
@@ -971,8 +980,8 @@
       target.focus();
       if (useListSearch) target.select();
       else if (state.query.trim()) openPeek();
-    } else if (event.key === "1" || event.key === "2" || event.key === "3") {
-      applyOS(event.key === "1" ? "mac" : event.key === "2" ? "win" : "mint", { announce: true });
+    } else if (KEY_TO_OS[event.key]) {
+      applyOS(KEY_TO_OS[event.key], { announce: true });
     } else if (event.key === "Escape") {
       if (!searchPeek.hidden) hidePeek();
       else if (state.query) {
