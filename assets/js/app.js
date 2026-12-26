@@ -13,8 +13,8 @@
   const STORE_OS = "tastenatlas.os.v1";
   const STORE_FAV = "tastenatlas.favorites.v1";
 
-  const OS_DATIVE = { mac: "auf dem Mac", win: "unter Windows" };
-  const OS_LABEL = { mac: "macOS", win: "Windows" };
+  const OS_DATIVE = { mac: "auf dem Mac", win: "unter Windows", mint: "unter Linux Mint" };
+  const OS_LABEL = { mac: "macOS", win: "Windows", mint: "Linux Mint" };
 
   const STAR_PATH = "M12 2.8l2.8 5.8 6.4.9-4.6 4.5 1.1 6.4L12 17.4l-5.7 3 1.1-6.4L2.8 9.5l6.4-.9L12 2.8Z";
   const MAX_QUIZ = 6;
@@ -37,7 +37,8 @@
     "⌫": "Rücktaste", "↑": "Pfeil hoch", "↓": "Pfeil runter",
     "←": "Pfeil links", "→": "Pfeil rechts",
     "↑/↓": "Pfeil hoch oder runter", "←/→": "Pfeil links oder rechts",
-    "Pos1 / Ende": "Position eins oder Ende"
+    "Pos1 / Ende": "Position eins oder Ende",
+    "Strg": "Steuerung", "Umschalt": "Umschalt", "Super": "Super", "Eingabe": "Eingabe", "Druck": "Druck"
   };
 
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -67,8 +68,12 @@
 
   function detectOS() {
     const saved = readStore(STORE_OS);
-    if (saved === "mac" || saved === "win") return saved;
-    const platform = (navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || navigator.userAgent || "";
+    if (saved === "mac" || saved === "win" || saved === "mint") return saved;
+    const ua = navigator.userAgent || "";
+    // Android meldet sich als „Linux“ – dort bleibt macOS die neutrale Voreinstellung.
+    if (/android/i.test(ua)) return "mac";
+    const platform = (navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || ua;
+    if (/linux|x11/i.test(platform)) return "mint";
     return /win/i.test(platform) ? "win" : "mac";
   }
 
@@ -83,7 +88,8 @@
   }
 
   function getDesc(item, os) {
-    return typeof item.desc === "string" ? item.desc : item.desc[os];
+    if (typeof item.desc === "string") return item.desc;
+    return item.desc[os] || item.desc.mac || item.desc.win || "";
   }
 
   function iconSvg(name) {
@@ -91,19 +97,24 @@
   }
 
   function keysLabel(steps) {
+    if (!steps) return "kein Standard-Kürzel";
     return steps.map((step) => step.map((token) => SPEECH[token] || token).join(" plus ")).join(", dann ");
   }
 
-  function keysSignature(steps) { return JSON.stringify(steps); }
+  function keysSignature(steps) { return steps ? JSON.stringify(steps) : null; }
 
   function keysHTML(steps, variant) {
+    if (!steps) {
+      return '<span class="keys keys--manual keys--' + variant + '" role="img" aria-label="Kein Standard-Kürzel"><span class="key key--manual">Kein Standard-Kürzel</span></span>';
+    }
     let html = '<span class="keys keys--' + variant + '" role="img" aria-label="' + escapeHtml(keysLabel(steps)) + '">';
     steps.forEach((step, stepIndex) => {
       if (stepIndex > 0) html += '<span class="keys__then" aria-hidden="true">dann</span>';
       html += '<span class="keys__step">';
       step.forEach((token, tokenIndex) => {
         const isSymbol = /^[⌘⌥⇧⌃⌫⌦]+$/.test(token);
-        const cls = (tokenIndex === step.length - 1 ? "key key--main" : "key key--mod") + (isSymbol ? " key--sym" : "");
+        const isCode = /^[0-9A-F]{4,6}$/.test(token);
+        const cls = (tokenIndex === step.length - 1 ? "key key--main" : "key key--mod") + (isSymbol ? " key--sym" : "") + (isCode ? " key--code" : "");
         html += '<kbd class="' + cls + '">' + escapeHtml(token) + "</kbd>";
       });
       html += "</span>";
@@ -120,16 +131,19 @@
     return copy;
   }
 
-  /* Suchindex: Titel, Beschreibungen beider Systeme, Bereich, Keywords, Tastennamen */
+  /* Suchindex: Titel, Beschreibungen aller Systeme, Bereich, Keywords, Tastennamen */
   const haystack = new Map();
   shortcuts.forEach((item) => {
     const cat = categoryById.get(item.cat);
+    const macKeys = item.keys.mac || [];
+    const winKeys = item.keys.win || [];
+    const mintKeys = item.keys.mint || [];
     const parts = [
-      item.title, item.desc.mac || item.desc, item.desc.win || item.desc, item.desc,
+      item.title, getDesc(item, "mac"), getDesc(item, "win"), getDesc(item, "mint"),
       cat.name, (item.keywords || []).join(" "),
-      keysLabel(item.keys.mac), keysLabel(item.keys.win),
-      item.keys.mac.flat().join(" "), item.keys.win.flat().join(" "),
-      "mac", "macos", "windows", "win"
+      keysLabel(item.keys.mac), keysLabel(item.keys.win), keysLabel(item.keys.mint),
+      macKeys.flat().join(" "), winKeys.flat().join(" "), mintKeys.flat().join(" "),
+      "mac", "macos", "windows", "win", "linux", "linux mint", "mint", "cinnamon"
     ];
     const raw = parts.join(" ");
     haystack.set(item.id, normalize(raw) + " " + foldGerman(raw));
@@ -545,18 +559,26 @@
   }
 
   /* ── Vergleichstabelle ─────────────────────────────────────── */
+  const COMPARE_SIDES = [
+    { os: "mac", label: "Mac" },
+    { os: "win", label: "Windows" },
+    { os: "mint", label: "Linux Mint" }
+  ];
+
   function renderCompare() {
     compareGrid.innerHTML = compare.map((id, index) => {
       const item = shortcutById.get(id);
       if (!item) return "";
+      const sides = COMPARE_SIDES.map((side) =>
+        '<div class="translation__side translation__side--' + side.os + '">' +
+          '<span class="translation__os"><span class="translation__dot" aria-hidden="true"></span>' + side.label + "</span>" +
+          keysHTML(item.keys[side.os], "compare") +
+        "</div>"
+      ).join("");
       return (
         '<article class="translation">' +
           '<div class="translation__top"><h3 class="translation__title">' + escapeHtml(item.title) + '</h3><span class="translation__num" aria-hidden="true">' + pad(index + 1) + "</span></div>" +
-          '<div class="translation__keys">' +
-            '<div class="translation__side translation__side--mac"><span class="translation__os">Mac</span>' + keysHTML(item.keys.mac, "compare") + "</div>" +
-            '<span class="translation__arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span>' +
-            '<div class="translation__side translation__side--win"><span class="translation__os">Windows</span>' + keysHTML(item.keys.win, "compare") + "</div>" +
-          "</div>" +
+          '<div class="translation__keys">' + sides + "</div>" +
         "</article>"
       );
     }).join("");
@@ -574,7 +596,7 @@
     shuffle(shortcuts).some((candidate) => {
       if (candidate.id === item.id) return false;
       const sig = keysSignature(candidate.keys[state.os]);
-      if (seen.has(sig)) return false;
+      if (!sig || seen.has(sig)) return false;
       seen.add(sig);
       distractors.push({ sig, steps: candidate.keys[state.os], correct: false });
       return distractors.length === 3;
@@ -584,7 +606,11 @@
   }
 
   function startQuiz() {
-    quizState.questions = shuffle(quiz).slice(0, Math.min(MAX_QUIZ, quiz.length)).map(buildQuestion);
+    const pool = quiz.filter((entry) => {
+      const item = shortcutById.get(entry.id);
+      return Boolean(item && item.keys[state.os]);
+    });
+    quizState.questions = shuffle(pool).slice(0, Math.min(MAX_QUIZ, pool.length)).map(buildQuestion);
     quizState.index = 0;
     quizState.score = 0;
     quizState.results = [];
@@ -749,7 +775,7 @@
   /* ── Betriebssystem wechseln ───────────────────────────────── */
   function applyOS(os, options) {
     const opts = options || {};
-    if (os !== "mac" && os !== "win") return;
+    if (!OS_LABEL[os]) return;
     const changed = os !== state.os;
     if (!changed && !opts.force) return;
 
@@ -912,7 +938,7 @@
     }
   });
 
-  /* Seitenshortcuts: /, 1, 2, Esc */
+  /* Seitenshortcuts: /, 1, 2, 3, Esc */
   function isTypingTarget(el) {
     if (!el) return false;
     const tag = el.tagName;
@@ -931,8 +957,8 @@
       target.focus();
       if (useListSearch) target.select();
       else if (state.query.trim()) openPeek();
-    } else if (event.key === "1" || event.key === "2") {
-      applyOS(event.key === "1" ? "mac" : "win", { announce: true });
+    } else if (event.key === "1" || event.key === "2" || event.key === "3") {
+      applyOS(event.key === "1" ? "mac" : event.key === "2" ? "win" : "mint", { announce: true });
     } else if (event.key === "Escape") {
       if (!searchPeek.hidden) hidePeek();
       else if (state.query) {

@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Tastenatlas – Die besten Tastenkürzel für Mac &amp; Windows</title>
-  <meta name="description" content="Der lokale Spickzettel für die nützlichsten Tastenkürzel auf macOS und Windows: durchsuchbar, filterbar, mit Merkzettel und Trockenübung.">
+  <title>Tastenatlas – Die besten Tastenkürzel für Mac, Windows &amp; Linux Mint</title>
+  <meta name="description" content="Der lokale Spickzettel für die nützlichsten Tastenkürzel auf macOS, Windows und Linux Mint: durchsuchbar, filterbar, mit Merkzettel und Trockenübung.">
   <meta name="theme-color" content="#F2EDE3">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/css/styles.css">
@@ -20,7 +20,7 @@
         <span class="brand__mark" aria-hidden="true">⌘</span>
         <span class="brand__text">
           <span class="brand__name">Tastenatlas</span>
-          <span class="brand__sub">Mac × Windows</span>
+          <span class="brand__sub">Mac × Win × Mint</span>
         </span>
       </a>
 
@@ -32,16 +32,21 @@
 
       <div class="header__controls">
         <div class="os-switch" role="group" aria-label="Betriebssystem wählen">
-          <button type="button" class="os-option" data-os="mac" aria-pressed="true" title="macOS (Taste 1)">
+          <button type="button" class="os-option" data-os="mac" aria-pressed="true" aria-label="macOS" title="macOS (Taste 1)">
             <span class="os-option__icon os-option__icon--mac" aria-hidden="true">⌘</span>
-            <span>Mac</span>
+            <span class="os-option__label" aria-hidden="true">Mac</span>
           </button>
-          <button type="button" class="os-option" data-os="win" aria-pressed="false" title="Windows (Taste 2)">
+          <button type="button" class="os-option" data-os="win" aria-pressed="false" aria-label="Windows" title="Windows (Taste 2)">
             <span class="os-option__icon" aria-hidden="true">
               <svg viewBox="0 0 16 16" width="13" height="13" fill="currentColor"><path d="M1 2.7 7.2 1.8v5.9H1V2.7Zm6.9-1L15 .5v7.2H7.9V1.7ZM1 8.4h6.2v5.9L1 13.3V8.4Zm6.9 0H15v7.1l-7.1-1V8.4Z"/></svg>
             </span>
-            <span class="os-label-full">Windows</span>
-            <span class="os-label-short">Win</span>
+            <span class="os-option__label" aria-hidden="true">Windows</span>
+          </button>
+          <button type="button" class="os-option" data-os="mint" aria-pressed="false" aria-label="Linux Mint" title="Linux Mint (Taste 3)">
+            <span class="os-option__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>
+            </span>
+            <span class="os-option__label" aria-hidden="true">Linux Mint</span>
           </button>
         </div>
 
@@ -61,7 +66,7 @@
         <div class="hero__copy">
           <p class="hero__badge">
             <span class="hero__badge-dot" aria-hidden="true"></span>
-            Der Spickzettel für Mac &amp; Windows
+            Spickzettel für Mac, Windows &amp; Mint
           </p>
 
           <h1 class="hero__title" id="heroTitle">
@@ -73,7 +78,7 @@
           </h1>
 
           <p class="hero__lead">
-            Die <strong><span class="js-total">44</span> Tastenkürzel</strong>, die du wirklich täglich brauchst – für macOS und Windows. Schön sortiert, sofort auffindbar, null Ballast.
+            Die <strong><span class="js-total">44</span> Tastenkürzel</strong>, die du wirklich täglich brauchst – für macOS, Windows und Linux Mint. Schön sortiert, sofort auffindbar, null Ballast.
           </p>
 
           <div class="hero-search-wrap">
@@ -167,7 +172,7 @@
 
           <div class="results-bar">
             <p id="resultsCount" role="status" aria-live="polite">Alle Shortcuts werden geladen …</p>
-            <p class="results-bar__hint" aria-hidden="true"><kbd>/</kbd> Suchen <span>·</span> <kbd>1</kbd> Mac <span>·</span> <kbd>2</kbd> Windows</p>
+            <p class="results-bar__hint" aria-hidden="true"><kbd>/</kbd> Suchen <span>·</span> <kbd>1</kbd> Mac <span>·</span> <kbd>2</kbd> Windows <span>·</span> <kbd>3</kbd> Mint</p>
           </div>
         </div>
 
@@ -192,14 +197,14 @@
             <p class="eyebrow eyebrow--light"><span class="eyebrow__num">02</span> Übersetzen</p>
             <h2 class="section-title compare__title" id="compareTitle">Die gleiche Absicht.<br> <span class="compare__accent">Andere Tasten.</span></h2>
             <p class="compare__lead">
-              Wer Mac und Windows parallel nutzt, muss nichts neu lernen – nur übersetzen. Hier stehen sich die sechs wichtigsten Griffe direkt gegenüber.
+              Drei Systeme, dieselbe Absicht: Wer Mac, Windows und Linux Mint parallel nutzt, muss nichts neu lernen – nur übersetzen. Hier stehen sich die sechs wichtigsten Griffe direkt gegenüber.
             </p>
           </div>
 
           <aside class="rule-card" aria-label="Merkregel">
             <p class="rule-card__kicker">Merkregel</p>
             <p class="rule-card__text">
-              Aus <strong><span class="sym">⌘</span></strong> wird auf Windows fast immer <strong>Strg</strong>. Nur beim Springen durch Wörter übernimmt <strong>Strg</strong> die Rolle von <strong><span class="sym">⌥</span></strong>.
+              Aus <strong><span class="sym">⌘</span></strong> wird unter Windows und Linux Mint fast immer <strong>Strg</strong>. Nur beim Springen durch Wörter übernimmt <strong>Strg</strong> die Rolle von <strong><span class="sym">⌥</span></strong>.
             </p>
             <p class="rule-card__foot"><span class="sym">⌘</span> C → Strg C <span aria-hidden="true">·</span> <span class="sym">⌥</span> ← → Strg ←</p>
           </aside>
@@ -210,6 +215,7 @@
         <div class="compare__legend">
           <p><strong>Mac:</strong> <span class="sym">⌘</span> Cmd <span>·</span> <span class="sym">⌥</span> Option <span>·</span> <span class="sym">⇧</span> Shift <span>·</span> <span class="sym">⌃</span> Ctrl <span>·</span> <span class="sym">⌫</span> löschen</p>
           <p><strong>Windows:</strong> Strg = Ctrl <span>·</span> Shift = Umschalt <span>·</span> Win = Windows-Taste <span>·</span> Entf = Delete</p>
+          <p><strong>Linux Mint:</strong> Strg = Ctrl <span>·</span> Umschalt = Shift <span>·</span> Super = Windows-Taste <span>·</span> Eingabe = Enter <span>·</span> Druck = Print</p>
         </div>
       </div>
     </section>
@@ -241,7 +247,7 @@
 
           <div class="practice__note">
             <span class="practice__note-icon" aria-hidden="true">i</span>
-            <p>Du übst gerade für <strong class="js-os-label">macOS</strong>. Wechsle oben das System, um die andere Seite zu trainieren – die Runde startet dann neu.</p>
+            <p>Du übst gerade für <strong class="js-os-label">macOS</strong>. Wechsle oben das System, um für ein anderes zu trainieren – die Runde startet dann neu.</p>
           </div>
         </div>
 
@@ -258,10 +264,10 @@
           <span class="brand__mark" aria-hidden="true">⌘</span>
           <span class="brand__text">
             <span class="brand__name">Tastenatlas</span>
-            <span class="brand__sub">Mac × Windows</span>
+            <span class="brand__sub">Mac × Win × Mint</span>
           </span>
         </a>
-        <p>Ein kleiner, lokal gebauter Spickzettel für Mac &amp; Windows. Keine Tracker, keine Cookies, keine Cloud – dein Merkzettel bleibt in diesem Browser.</p>
+        <p>Ein kleiner, lokal gebauter Spickzettel für Mac, Windows &amp; Linux Mint. Keine Tracker, keine Cookies, keine Cloud – dein Merkzettel bleibt in diesem Browser.</p>
       </div>
 
       <nav class="footer__col" aria-label="Fußzeilen-Navigation">
@@ -278,6 +284,7 @@
           <li><kbd>/</kbd><span>Suche fokussieren</span></li>
           <li><kbd>1</kbd><span>Mac anzeigen</span></li>
           <li><kbd>2</kbd><span>Windows anzeigen</span></li>
+          <li><kbd>3</kbd><span>Linux Mint anzeigen</span></li>
           <li><kbd>Esc</kbd><span>Suche leeren</span></li>
         </ul>
       </div>
