@@ -19,6 +19,12 @@
   const STAR_PATH = "M12 2.8l2.8 5.8 6.4.9-4.6 4.5 1.1 6.4L12 17.4l-5.7 3 1.1-6.4L2.8 9.5l6.4-.9L12 2.8Z";
   const MAX_QUIZ = 6;
 
+  /* Windows-Logo (vier Scheiben) als Inline-Glyphe für Tastenkappen, Brand & Legende */
+  const WIN_GLYPH_PATH = "M1 2.7 7.2 1.8v5.9H1V2.7Zm6.9-1L15 .5v7.2H7.9V1.7ZM1 8.4h6.2v5.9L1 13.3V8.4Zm6.9 0H15v7.1l-7.1-1V8.4Z";
+  const WIN_KEY_HTML = '<svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path fill="currentColor" d="' + WIN_GLYPH_PATH + '"/></svg>';
+  const MINT_GLYPH_HTML = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>';
+  const BRAND_MARKS = { mac: "⌘", win: WIN_KEY_HTML, mint: MINT_GLYPH_HTML };
+
   const ICONS = {
     bolt: '<path d="M13 2 4.5 13.5H11L10 22l8.5-11.5H12L13 2Z"/>',
     text: '<path d="M8 4.5h8.5M12.4 4.5V19.5M8.5 19.5h7.8"/>',
@@ -38,7 +44,7 @@
     "←": "Pfeil links", "→": "Pfeil rechts",
     "↑/↓": "Pfeil hoch oder runter", "←/→": "Pfeil links oder rechts",
     "Pos1 / Ende": "Position eins oder Ende",
-    "Strg": "Steuerung", "Umschalt": "Umschalt", "Super": "Super", "Eingabe": "Eingabe", "Druck": "Druck"
+    "Strg": "Steuerung", "Win": "Windows-Taste", "Umschalt": "Umschalt", "Super": "Super", "Eingabe": "Eingabe", "Druck": "Druck"
   };
 
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -112,10 +118,14 @@
       if (stepIndex > 0) html += '<span class="keys__then" aria-hidden="true">dann</span>';
       html += '<span class="keys__step">';
       step.forEach((token, tokenIndex) => {
+        const isWinKey = token === "Win";
         const isSymbol = /^[⌘⌥⇧⌃⌫⌦]+$/.test(token);
         const isCode = /^[0-9A-F]{4,6}$/.test(token);
-        const cls = (tokenIndex === step.length - 1 ? "key key--main" : "key key--mod") + (isSymbol ? " key--sym" : "") + (isCode ? " key--code" : "");
-        html += '<kbd class="' + cls + '">' + escapeHtml(token) + "</kbd>";
+        const cls = (tokenIndex === step.length - 1 ? "key key--main" : "key key--mod")
+          + (isWinKey ? " key--win" : "")
+          + (isSymbol ? " key--sym" : "")
+          + (isCode ? " key--code" : "");
+        html += '<kbd class="' + cls + '">' + (isWinKey ? WIN_KEY_HTML : escapeHtml(token)) + "</kbd>";
       });
       html += "</span>";
     });
@@ -783,6 +793,10 @@
     html.dataset.os = os;
     writeStore(STORE_OS, os);
     osButtons.forEach((btn) => btn.setAttribute("aria-pressed", String(btn.dataset.os === os)));
+    $$(".brand__mark").forEach((el) => {
+      el.innerHTML = BRAND_MARKS[os];
+      el.dataset.os = os;
+    });
     $$(".js-os-label").forEach((el) => { el.textContent = OS_LABEL[os]; });
 
     renderCards();

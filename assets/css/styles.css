@@ -203,16 +203,18 @@ svg { display: block; }
   place-items: center;
   border: 1.5px solid var(--ink);
   border-radius: 11px;
-  background: var(--ink);
-  color: var(--paper);
+  background: var(--accent);
+  color: var(--accent-ink);
   font-family: var(--font-symbols);
   font-size: 23px;
   font-weight: 700;
   line-height: 1;
-  box-shadow: 3px 3px 0 var(--accent);
-  transition: box-shadow .25s ease, transform .25s ease;
+  box-shadow: 3px 3px 0 var(--ink);
+  transition: background-color .25s ease, color .25s ease, box-shadow .25s ease, transform .25s ease;
 }
-.brand:hover .brand__mark { transform: translate(-1px, -1px) rotate(-3deg); box-shadow: 4px 4px 0 var(--accent); }
+.brand__mark svg { display: block; width: 21px; height: 21px; }
+.brand__mark[data-os="mint"] svg { width: 23px; height: 23px; }
+.brand:hover .brand__mark { transform: translate(-1px, -1px) rotate(-3deg); box-shadow: 4px 4px 0 var(--ink); }
 .brand__text { display: flex; flex-direction: column; line-height: 1; }
 .brand__name {
   font-family: var(--font-display);
@@ -221,6 +223,9 @@ svg { display: block; }
   letter-spacing: -.035em;
 }
 .brand__sub {
+  display: inline-flex;
+  align-items: center;
+  gap: .42em;
   margin-top: 4px;
   font-family: var(--font-mono);
   font-size: 8.5px;
@@ -229,6 +234,7 @@ svg { display: block; }
   text-transform: uppercase;
   color: var(--muted);
 }
+.brand__sub .brand__win { width: 1.08em; height: 1.08em; flex: none; }
 
 .header__nav {
   display: flex;
@@ -862,6 +868,8 @@ svg { display: block; }
 .key--mod { background: var(--ink); color: var(--paper); }
 .key--main { background: var(--accent); color: var(--accent-ink); transition: background-color .25s ease, color .25s ease; }
 .key--sym { padding-inline: 8px; font-family: var(--font-symbols-pure); font-size: 18px; font-weight: 600; }
+.key--win { padding-inline: 8px; }
+.key--win svg { display: block; width: .94em; height: .94em; }
 .key--code { background: var(--sun); color: var(--ink); font-family: var(--font-mono); font-size: 13.5px; letter-spacing: .01em; }
 .keys--manual { max-width: 100%; }
 .key--manual {
@@ -1539,6 +1547,7 @@ svg { display: block; }
 .compare__legend p { margin: 0; }
 .compare__legend strong { color: #F3EEE3; font-weight: 600; }
 .compare__legend span { margin: 0 2px; opacity: .45; }
+.legend__win { display: inline-block; width: 11px; height: 11px; vertical-align: -1px; }
 
 /* ── 8) Training ──────────────────────────────────────────────── */
 .practice { padding: 92px 0 104px; overflow: clip; }
@@ -1824,7 +1833,8 @@ svg { display: block; }
   padding-bottom: 42px;
 }
 .brand--footer { color: #F7F2E8; margin-bottom: 18px; }
-.brand--footer .brand__mark { background: #F7F2E8; color: var(--ink); border-color: #F7F2E8; box-shadow: 3px 3px 0 var(--accent); }
+.brand--footer .brand__mark { background: var(--accent); color: var(--accent-ink); border-color: #0B0C0F; box-shadow: 3px 3px 0 #F7F2E8; }
+.brand--footer:hover .brand__mark { box-shadow: 4px 4px 0 #F7F2E8; }
 .brand--footer .brand__sub { color: #9B978E; }
 .footer__brand p { max-width: 33em; margin: 0; color: #A8A59C; font-size: 14.5px; line-height: 1.65; }
 .footer__col h3 {
@@ -1955,7 +1965,9 @@ svg { display: block; }
 @media (max-width: 760px) {
   .header__inner { gap: 10px; }
   .brand { gap: 8px; }
-  .brand__mark { width: 36px; height: 36px; border-radius: 10px; font-size: 21px; box-shadow: 2px 2px 0 var(--accent); }
+  .brand__mark { width: 36px; height: 36px; border-radius: 10px; font-size: 21px; box-shadow: 2px 2px 0 var(--ink); }
+  .brand__mark svg { width: 19px; height: 19px; }
+  .brand__mark[data-os="mint"] svg { width: 21px; height: 21px; }
   .brand__name { font-size: 19px; }
   .brand__sub { display: none; }
   .os-switch { padding: 3px; }
@@ -2082,6 +2094,8 @@ svg { display: block; }
 @media (max-width: 360px) {
   .brand__name { font-size: 16.5px; }
   .brand__mark { width: 33px; height: 33px; font-size: 19px; }
+  .brand__mark svg { width: 17px; height: 17px; }
+  .brand__mark[data-os="mint"] svg { width: 19px; height: 19px; }
   .os-option { padding: 6px 8px; gap: 4px; font-size: 12px; }
   .os-option__icon { width: 12px; height: 12px; }
   .spotlight { padding-inline: 12px; }
@@ -2092,6 +2106,8 @@ svg { display: block; }
 @media (max-width: 345px) {
   .brand__text { display: none; }
   .brand__mark { width: 36px; height: 36px; font-size: 21px; }
+  .brand__mark svg { width: 19px; height: 19px; }
+  .brand__mark[data-os="mint"] svg { width: 21px; height: 21px; }
   .saved-btn { width: 38px; height: 38px; }
   .os-option { padding: 6px 8px; gap: 4px; font-size: 12px; }
   .hero-search input { font-size: 14.5px; }

@@ -14,7 +14,7 @@ Alles läuft offline. Schriften, Styles und Logik liegen im Ordner `assets/`, es
 ## Was drin ist
 
 - **44 Tastenkürzel in 7 Bereichen** – Grundlagen, Text & Cursor, Browser, Screenshots, Fenster, Dateien, System – jeweils mit eigener Belegung für macOS, Windows und Linux Mint.
-- **System-Umschalter** mit passendem Farbschema (Koralle für Mac, Blau für Windows, Grün für Linux Mint). Die Auswahl wird im Browser gemerkt; beim ersten Besuch wird das System erkannt (Linux → Linux Mint).
+- **System-Umschalter** mit passendem Farbschema (Koralle für Mac, Blau für Windows, Grün für Linux Mint). Auch das Logo oben links wechselt mit dem System (⌘, Windows-Logo, Mint-Blatt), und die Windows-Taste erscheint als Windows-Symbol statt als Text „Win“. Die Auswahl wird im Browser gemerkt; beim ersten Besuch wird das System erkannt (Linux → Linux Mint).
 - **Suche mit Schnelltreffern** im Hero und in der Werkzeugleiste. Sucht in Titeln, Beschreibungen, Bereichen, Stichwörtern und Tastennamen aller Systeme – inklusive Umlaut-Varianten wie `zurueck` für `zurück`. „Linux“, „Mint“ oder „Cinnamon“ finden die passenden Kürzel.
 - **Bereichsfilter** als Chips und **Merkzettel**: Karten per Stern speichern, oben oder in der Leiste „Nur Gemerkte“ anzeigen. Der Merkzettel bleibt lokal im Browser (`localStorage`).
 - **Vergleichstabelle:** sechs wichtige Griffe, direkt untereinander für Mac, Windows und Linux Mint, mit Merkregel.
@@ -75,7 +75,7 @@ Möchtest du ein Kürzel ergänzen oder korrigieren? Alle Inhalte stehen in `ass
 
 Die Kürzel orientieren sich an den Standardbelegungen aktueller macOS-, Windows- und Linux-Mint-Versionen (Cinnamon) sowie gängiger Browser (Chrome, Edge, Firefox, Safari) und Dateimanager. Einige Kürzel sind app- oder herstellerabhängig; wo das wichtig ist, steht ein Hinweis in der Beschreibung.
 
-- **Windows:** `Strg`, `Shift`, `Alt`, `Win`, `Entf`, `Druck`, `Pos1`, `Ende`, `Backspace`.
+- **Windows:** `Strg`, `Shift`, `Alt`, `Win` (wird als Windows-Logo dargestellt), `Entf`, `Druck`, `Pos1`, `Ende`, `Backspace`.
 - **Linux Mint (Cinnamon):** `Strg` = Ctrl, `Umschalt` = Shift, `Super` = Windows-/Meta-Taste, `Alt`, `Eingabe` = Enter, `Entf` = Delete, `Druck` = Print, `Pos1`, `Ende`, `Backspace`. Beispiele: Screenshots über `Umschalt+Druck` (Auswahl), `Druck` (ganzer Bildschirm) und `Alt+Druck` (aktives Fenster); Bildschirmaufnahme `Strg+Alt+Umschalt+R`; Systemsuche `Super`; Fenster-Übersicht `Strg+Alt+↓`; Nemo: neuer Ordner `Strg+Umschalt+N`, Umbenennen `F2`, Info `Alt+Eingabe`.
 - **Bewusste Sonderfälle unter Linux Mint:** Für „Fenster minimieren“ und „Task-Manager öffnen“ ist in Cinnamon standardmäßig keine Taste belegt (die Karten erklären den Weg über Fenstermenü bzw. Systemüberwachung). Emojis werden über die Unicode-Eingabe von GTK/IBus eingefügt (`Strg+Umschalt+U`, Hex-Code, `Eingabe`) – das klappt nicht in jeder App. Das private Fenster öffnet in Firefox mit `Strg+Umschalt+P`, in Chrome/Chromium mit `Strg+Umschalt+N`; die Karte zeigt die Firefox-Variante als Standard unter Mint und nennt die Alternative. `Strg+Q` zum Beenden ist in Firefox, VS Code, LibreOffice und Nemo belegt, nicht in jeder App.
 
